@@ -56,6 +56,15 @@ const SPECIES_THEMES: Record<string, SpeciesVisualTheme> = {
     glowStyle:
       "radial-gradient(circle at 85% 0%, rgba(163, 230, 53, 0.16) 0%, rgba(16, 38, 29, 0) 62%)",
   },
+  // Каик — теплый абрикосовый капюшон и изумрудное крыло Амазонии
+  caique: {
+    mediaAccent: "coral",
+    cardHoverBorder: "hover:border-[#FF8A5B]/55",
+    eyebrowColor: "text-[#FF8A5B]",
+    barActiveClass: "bg-[#FF6B35]",
+    glowStyle:
+      "radial-gradient(circle at 85% 0%, rgba(255, 107, 53, 0.16) 0%, rgba(16, 38, 29, 0) 62%)",
+  },
 };
 
 function RatingSegments({
@@ -128,8 +137,8 @@ export function EncyclopediaTeaserSection() {
           </div>
         </div>
 
-        {/* 3 карточки-портала видов */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {/* 4 карточки-портала видов (Жако • Ара • Какаду • Каик) */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {SPECIES_GUIDES.map((guide, idx) => {
             const theme =
               SPECIES_THEMES[guide.species] ?? DEFAULT_SPECIES_THEME;

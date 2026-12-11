@@ -16,6 +16,8 @@ import { TelegramIcon } from "@/components/icons/SocialIcons";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { RevealText } from "@/components/ui/RevealText";
+import { CAIQUE_VARIETIES } from "@/data/caique-varieties";
+import { JACO_VARIETIES } from "@/data/jaco-varieties";
 import { MACAW_VARIETIES } from "@/data/macaw-varieties";
 import { PARROT_LISTINGS } from "@/data/parrots";
 import { buildTelegramLink } from "@/data/site.config";
@@ -58,6 +60,8 @@ export function GuideHubClient() {
   const locale = useLocale() as AppLocale;
   const tHub = useTranslations("guideHub");
   const tAtlas = useTranslations("macawAtlas");
+  const tCaique = useTranslations("caiqueAtlas");
+  const tJaco = useTranslations("jacoAtlas");
   const tMetrics = useTranslations("metrics");
   const prefersReducedMotion = useReducedMotion();
 
@@ -118,7 +122,7 @@ export function GuideHubClient() {
           КРУПНЫЕ ИНТЕРАКТИВНЫЕ КАРТОЧКИ ВИДОВ (МАСШТАБИРУЕМАЯ СЕТКА)
          ==================================================================== */}
       <section className="mt-12 md:mt-16">
-        <div className="grid grid-cols-1 gap-7 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
           {SPECIES_GUIDES.map((guide, index) => {
             const palette = getGuideAccentPalette(guide.themeAccent);
             const liveCount = PARROT_LISTINGS.filter(
@@ -200,6 +204,32 @@ export function GuideHubClient() {
                       {guide.tagline[locale]}
                     </p>
 
+                    {/* Прямые теги всех 3 видов и линий Жако прямо в карточке хаба /guide */}
+                    {guide.slug === "jaco" ? (
+                      <div className="mt-4 space-y-2 rounded-2xl border border-plumage-coral/25 bg-plumage-coral/[0.05] p-3">
+                        <span className="block font-mono text-[10px] uppercase tracking-wider text-plumage-coral">
+                          {tJaco("hubSubspeciesBadge")}
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {JACO_VARIETIES.map((v) => (
+                            <Link
+                              key={v.id}
+                              href={`/guide/jaco/${v.slug}`}
+                              className="inline-flex items-center gap-1 rounded-full border border-subtle bg-jungle-canvas/80 px-2.5 py-0.5 font-mono text-[10px] text-ink-primary transition-colors hover:border-plumage-botanical/60 hover:text-plumage-botanical"
+                            >
+                              <span
+                                className="h-1.5 w-1.5 rounded-full"
+                                style={{
+                                  backgroundColor: v.chromaticColors[0],
+                                }}
+                              />
+                              <span>{v.shortName[locale]}</span>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
+
                     {/* Прямые теги всех 7 видов и гибридов Ара прямо в карточке хаба /guide */}
                     {guide.slug === "ara" ? (
                       <div className="mt-4 space-y-2 rounded-2xl border border-plumage-turquoise/25 bg-plumage-turquoise/[0.05] p-3">
@@ -211,6 +241,32 @@ export function GuideHubClient() {
                             <Link
                               key={v.id}
                               href={`/guide/ara/${v.slug}`}
+                              className="inline-flex items-center gap-1 rounded-full border border-subtle bg-jungle-canvas/80 px-2.5 py-0.5 font-mono text-[10px] text-ink-primary transition-colors hover:border-plumage-botanical/60 hover:text-plumage-botanical"
+                            >
+                              <span
+                                className="h-1.5 w-1.5 rounded-full"
+                                style={{
+                                  backgroundColor: v.chromaticColors[0],
+                                }}
+                              />
+                              <span>{v.shortName[locale]}</span>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
+
+                    {/* Прямые теги всех 3 форм Каиков (Pionites) прямо в карточке хаба /guide */}
+                    {guide.slug === "caique" ? (
+                      <div className="mt-4 space-y-2 rounded-2xl border border-[#FF6B35]/25 bg-[#FF6B35]/[0.05] p-3">
+                        <span className="block font-mono text-[10px] uppercase tracking-wider text-[#FF8A5B]">
+                          {tCaique("hubSubspeciesBadge")}
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {CAIQUE_VARIETIES.map((v) => (
+                            <Link
+                              key={v.id}
+                              href={`/guide/caique/${v.slug}`}
                               className="inline-flex items-center gap-1 rounded-full border border-subtle bg-jungle-canvas/80 px-2.5 py-0.5 font-mono text-[10px] text-ink-primary transition-colors hover:border-plumage-botanical/60 hover:text-plumage-botanical"
                             >
                               <span
@@ -393,7 +449,7 @@ export function GuideHubClient() {
 
         {/* Адаптивная стеклянная матрица с горизонтальным скроллом на узких экранах */}
         <div className="bento-surface overflow-x-auto rounded-[2rem] p-2 sm:p-4">
-          <table className="w-full min-w-[740px] border-collapse text-left text-sm">
+          <table className="w-full min-w-[820px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-subtle">
                 <th className="w-48 p-4 font-mono text-xs uppercase tracking-wider text-ink-muted">

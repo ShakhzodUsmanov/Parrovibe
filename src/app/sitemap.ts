@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { CAIQUE_VARIETIES } from "@/data/caique-varieties";
+import { JACO_VARIETIES } from "@/data/jaco-varieties";
 import { MACAW_VARIETIES } from "@/data/macaw-varieties";
 import { PARROT_LISTINGS } from "@/data/parrots";
 import { SITE_CONFIG } from "@/data/site.config";
@@ -38,8 +40,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
   }));
 
+  const jacoVarietyRoutes = JACO_VARIETIES.map((variety) => ({
+    path: `/guide/jaco/${variety.slug}`,
+    priority: 0.84,
+    changeFrequency: "monthly" as const,
+  }));
+
   const macawVarietyRoutes = MACAW_VARIETIES.map((variety) => ({
     path: `/guide/ara/${variety.slug}`,
+    priority: 0.84,
+    changeFrequency: "monthly" as const,
+  }));
+
+  const caiqueVarietyRoutes = CAIQUE_VARIETIES.map((variety) => ({
+    path: `/guide/caique/${variety.slug}`,
     priority: 0.84,
     changeFrequency: "monthly" as const,
   }));
@@ -48,7 +62,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticRoutes,
     ...parrotRoutes,
     ...guideRoutes,
+    ...jacoVarietyRoutes,
     ...macawVarietyRoutes,
+    ...caiqueVarietyRoutes,
   ];
 
   return allRouteSpecs.flatMap((route) => {

@@ -105,9 +105,9 @@ export const SPECIES_GUIDES: SpeciesGuide[] = [
     species: "jaco",
     themeAccent: "coral",
     name: {
-      ru: "Жако (Африканский серый)",
-      uz: "Jako (Afrika kulrang to‘tisi)",
-      en: "African Grey (Jaco)",
+      ru: "Жако (Краснохвостый, Бурохвостый и Королевский)",
+      uz: "Jako (Qizil dumli, Qo‘ng‘ir dumli va Qirollik)",
+      en: "African Grey (Congo, Timneh & Royal)",
     },
     shortName: {
       ru: "Жако",
@@ -1227,6 +1227,415 @@ export const SPECIES_GUIDES: SpeciesGuide[] = [
           ru: "Перед покупкой Какаду или Жако людям с астмой/аллергией на пыль рекомендуется лично провести 30–40 минут рядом с птицами в нашем питомнике из-за их естественной перьевой пудры (у Ара такой пудры почти нет!). Общение с детьми младше 7 лет должно проходить под контролем взрослых.",
           uz: "Kakadu va Jakoda tabiiy pat kukuni ko‘p bo‘lgani sababli (Arada esa deyarli yo‘q!), allergiyaga moyil insonlarga oldindan pitomnigimizga kelib qushlar bilan 30–40 daqiqa muloqot qilib sinab ko‘rishni tavsiya etamiz.",
           en: "Because Cockatoos (and Greys) produce fine powder down—unlike low-dander Macaws—anyone with respiratory allergies should visit our sanctuary for a 30-minute in-person session first.",
+        },
+      },
+    ],
+  },
+  {
+    id: "guide-caique",
+    slug: "caique",
+    species: "caique",
+    themeAccent: "coral",
+    name: {
+      ru: "Каик (Белобрюхий и Черноголовый)",
+      uz: "Kaik (Oq qorinli va Qora boshli)",
+      en: "Caique (Black-headed & White-bellied)",
+    },
+    shortName: {
+      ru: "Каик",
+      uz: "Kaik",
+      en: "Caique",
+    },
+    latinName: "Pionites",
+    originRegion: {
+      ru: "Тропические дождевые леса бассейна Амазонки и Гвианского нагорья",
+      uz: "Amazonka havzasi va Gviana yomg‘irli tropik o‘rmonlari",
+      en: "Tropical rainforests of the Amazon Basin & Guiana Shield",
+    },
+    tagline: {
+      ru: "Бесстрашные акробаты Амазонии в белоснежных «жилетах» — играют лежа на спине, прыгают как кенгуру и заряжают дом живой радостью",
+      uz: "Oppoq «nimchali» Amazoniya akrobatlari — chalqancha yotib o‘ynaydi, prujinadek sakraydi va xonadonga quvonch olib kiradi",
+      en: "Fearless Amazonian acrobats in snowy-white waistcoats—wrestling on their backs, hopping like tiny kangaroos, and radiating pure joy",
+    },
+    characterSummary: {
+      ru: "Компактный беспудровый «щенок в перьях»: максимум игр и трюков без стадионного крика крупных видов",
+      uz: "Pat kukunisiz ixcham «patli kuchukcha»: yirik turlarning kuchli shovqinisiz tinimsiz o‘yin va tryuklar",
+      en: "Compact, powder-free 'puppy in feathers': maximum comedy and tricks without large-parrot decibels",
+    },
+    editorialIntro: {
+      ru: "Попугаи рода Каик (Pionites) занимают особое место среди экзотических птиц: при компактном весе около 160 граммов они обладают харизмой, смелостью и интеллектом большого попугая. Они редко стремятся летать под потолком — вместо этого каики комично маршируют по столу, подпрыгивают вертикально вверх, приветственно тянут лапку, кувыркаются на спине с игрушками и устраивают знаменитый «серфинг» грудкой по мокрым листьям и мягким полотенцам.",
+      uz: "Kaiklar (Pionites urug‘i) ekzotik to‘tilar orasida alohida o‘rin tutadi: vazni atigi 160 gramm atrofida bo‘lsa-da, ularda yirik to‘tilarga xos jasorat, aql va xarizma mujassam. Ular shift ostida uchishdan ko‘ra stol ustida kulgili marsh qadamlar bilan yurishni, prujinadek sakrashni, panjasini ko‘tarib salomlashishni, chalqancha yotib o‘yinchoq o‘ynashni hamda nam barglar ustida «serfing» qilishni yaxshi ko‘radi.",
+      en: "Parrots of genus Pionites hold a singular reputation in aviculture: packing big-parrot confidence and comedic intelligence into a compact 160-gram frame. Preferring energetic table marches and springy vertical hops over ceiling flights, Caiques wave with a lifted foot, wrestle wooden toys on their backs, and famously 'surf' their snowy chests across misted leaves and soft towels.",
+    },
+    heroImage: {
+      src: "/images/guides/caique-hero.jpg",
+      alt: {
+        ru: "Пара попугаев Каик — черноголовый и рыжеголовый белобрюхий каик в сумерках тропического леса",
+        uz: "Qora boshli va olovrang boshli kaik to‘tilari juftligi tropik shoxda",
+        en: "Pair of Black-headed and Apricot-headed White-bellied Caiques perched in dark rainforest foliage",
+      },
+      aspectRatio: "16:9",
+      formatHint:
+        "16:9 парный портрет черноголового и рыжеголового каиков на темном фоне джунглей (1920×1080 px)",
+    },
+    lifespan: {
+      ru: "25–35 лет",
+      uz: "25–35 yil",
+      en: "25–35 years",
+    },
+    lifespanYearsNumeric: 32,
+    wingspan: {
+      ru: "38–43 см",
+      uz: "38–43 sm",
+      en: "38–43 cm",
+    },
+    weight: {
+      ru: "150–175 г",
+      uz: "150–175 g",
+      en: "150–175 g",
+    },
+    noiseLevel: 3,
+    talkingAbility: 2,
+    socialityLevel: 5,
+    careDifficulty: 3,
+    cageRequirements: {
+      minDimensions: {
+        ru: "Минимум 80 × 55 × 100 см (каики обожают лазать, висеть вниз головой и исследовать весь объем клетки от пола до потолка)",
+        uz: "Kamida 80 × 55 × 100 sm (kaiklar qafasning poldan shiftigacha bo‘lgan butun hajmi bo‘ylab tirmashib o‘ynashni yaxshi ko‘radi)",
+        en: "Minimum 80 × 55 × 100 cm (Caiques use every cubic centimeter—climbing, swinging upside down, and wrestling on the floor grate)",
+      },
+      barSpacing: {
+        ru: "15–18 мм, прочный прут 2.5–3 мм с горизонтальными секциями для активного лазания",
+        uz: "15–18 mm, tirmashib chiqish uchun gorizontal panjarali 2.5–3 mm mustahkam sim",
+        en: "15–18 mm bar spacing, 2.5–3 mm gauge with horizontal bars for athletic climbing",
+      },
+      materialNotes: {
+        ru: "Жердочки из яблони, ивы или тутовника диаметром 1.8–2.8 см, плюс широкая деревянная полочка-платформа и хлопковый/травяной гамак-коврик, на котором каику удобно кувыркаться на спине.",
+        uz: "Diametri 1.8–2.8 sm bo‘lgan olma, tol yoki tut shoxlari hamda kaik chalqancha yotib o‘ynashi uchun keng yog‘och supacha.",
+        en: "Natural apple, willow, or mulberry perches (1.8–2.8 cm diameter) plus a flat hardwood platform shelf where your Caique can safely roll onto its back with foot-toys.",
+      },
+      placementTips: {
+        ru: "Светлая гостиная у глухой стены без сквозняков от кондиционера; многие каики обожают спать в специальном деревянном домике-укрытии или под дышащей темной накидкой.",
+        uz: "Konditsioner shamolidan xoli yorug‘ xona devori yonida; tungi 12 soatlik sokin uyqu uchun havo o‘tkazuvchi yopinchiq tavsiya etiladi.",
+        en: "Bright family room against a solid draft-free wall away from direct AC vents, paired with a breathable night cover for 11–12 hours of deep sleep.",
+      },
+    },
+    nutrition: [
+      {
+        category: {
+          ru: "Гранулы, замоченная и пророщенная многозерновая база",
+          uz: "Granulalar hamda ivitilgan va undirilgan ko‘p donli asos",
+          en: "Formulated pellets & sprouted multi-grain base",
+        },
+        sharePercent: 50,
+        details: {
+          ru: "Поддерживает высокий уровень энергии без избытка тяжелых жиров — идеальна чистая беспыльная зерносмесь и проростки ParroVibe.",
+          uz: "Ortiqcha yog‘larsiz yuqori quvvat beradi — ParroVibe changsiz don aralashmasi va tirik maysalari ayni muddao.",
+          en: "Fuels nonstop acrobatic play without excess fat—anchored by dust-free ParroVibe grain blends and living sprouts.",
+        },
+        examples: [
+          {
+            ru: "Проростки маша, нута, пшеницы и зеленой гречки",
+            uz: "Mosh, no‘xat, bug‘doy va yashil grechka maysalari",
+            en: "Sprouted mung beans, chickpeas, wheat & green buckwheat",
+          },
+          {
+            ru: "Органические гранулы для средних южноамериканских попугаев",
+            uz: "Janubiy Amerika o‘rta to‘tilari uchun organik granulalar",
+            en: "Organic pellets formulated for medium South American parrots",
+          },
+        ],
+      },
+      {
+        category: {
+          ru: "Хрустящие овощи, листовая зелень и съедобные цветы",
+          uz: "Barra sabzavotlar, ko‘katlar va iste’molbop gullar",
+          en: "Crisp vegetables, dark greens & edible blossoms",
+        },
+        sharePercent: 35,
+        details: {
+          ru: "Богатый источник бета-каротина для яркости абрикосово-желтых перьев и природной клетчатки.",
+          uz: "O‘rik va limon rangli patlar yorqinligi uchun beta-karotin hamda tabiiy kletchatka manbai.",
+          en: "Rich in beta-carotene and phytonutrients that keep apricot, yellow, and emerald plumage luminous.",
+        },
+        examples: [
+          {
+            ru: "Сладкий и острый чили-перец (семена перца каики обожают!), брокколи, морковь, тыква",
+            uz: "Shirin va achchiq qalampir, brokkoli, sabzi, qovoq",
+            en: "Bell & chili peppers (Caiques love pepper seeds!), broccoli, carrot, pumpkin",
+          },
+          {
+            ru: "Листья ромэна, одуванчика, ботва моркови и цветки гибискуса",
+            uz: "Romen salati, qoqio‘t bargi va gibiskus gullari",
+            en: "Romaine lettuce, dandelion greens & fresh hibiscus flowers",
+          },
+        ],
+      },
+      {
+        category: {
+          ru: "Ягоды, тропические фрукты и орехи для трюков",
+          uz: "Rezavorlar, tropik mevalar va mashg‘ulot uchun yong‘oqlar",
+          en: "Berries, tropical fruits & training nut morsels",
+        },
+        sharePercent: 15,
+        details: {
+          ru: "В Амазонии каики обожают мякоть и мелкие семена плодов: подавайте порционно как лакомство и награду за команды.",
+          uz: "Amazoniyada kaiklar meva mag‘zi va mayda urug‘larni yaxshi ko‘radi — mashg‘ulot mukofoti sifatida me’yorida bering.",
+          en: "Mirrors wild canopy fruit-seed browsing—served in small portions and inside foraging puzzles.",
+        },
+        examples: [
+          {
+            ru: "Зерна граната, инжир, голубика, папайя, киви, долька яблока",
+            uz: "Anor donalari, anjir, golubika, papayya, kivi, olma bo‘lagi",
+            en: "Pomegranate arils, fig, blueberries, papaya, kiwi & crisp apple",
+          },
+          {
+            ru: "Кедровый орешек или четвертинка миндаля за выполнение трюка",
+            uz: "Tryuk bajargani uchun kedr yong‘og‘i yoki bodom bo‘lagi",
+            en: "Single pine nut or almond sliver for trick reinforcement",
+          },
+        ],
+      },
+    ],
+    safeFoods: [
+      {
+        ru: "Зерна граната, свежий инжир, голубика, малина, папайя и сладкий/острый перец вместе с семенами",
+        uz: "Anor donalari, yangi anjir, golubika, malina, papayya va urug‘li qalampir",
+        en: "Pomegranate seeds, fresh fig, berries, papaya, and bell or chili peppers with seeds",
+      },
+      {
+        ru: "Брокколи, запеченная мускатная тыква, батат, морковь, кабачок и початки молодой кукурузы",
+        uz: "Brokkoli, pishirilgan qovoq, batat, sabzi, kabachok va yosh makkajo‘xori",
+        en: "Broccoli florets, steamed butternut squash, sweet potato, carrot & baby corn cobwheels",
+      },
+      {
+        ru: "Свежие ветки яблони, ивы, смородины и тутовника с корой (обязательны для ежедневного грызения)",
+        uz: "Olma, tol, smorodina va tutning po‘stloqli toza novdalari (har kuni kemirish uchun)",
+        en: "Fresh bark-on apple, willow, and mulberry twigs for daily beak conditioning",
+      },
+    ],
+    toxicFoods: [
+      {
+        ru: "Авокадо, шоколад, кофе, алкоголь и любые продукты с ксилитом, солью или жареным маслом",
+        uz: "Avokado, shokolad, qahva, spirtli ichimliklar hamda tuzli va qovurilgan ovqatlar",
+        en: "Avocado, chocolate, caffeine, alcohol, xylitol, and any salted or fried human snacks",
+      },
+      {
+        ru: "Косточки яблок, груш, вишни и абрикоса (мякоть абрикоса можно, косточку — строго удалить)",
+        uz: "Olma, nok, olcha va o‘rik danaklari (meva eti mumkin, danagi zaharli)",
+        en: "Apple pips and cherry, peach, or apricot pits (cyanogenic glycosides)",
+      },
+      {
+        ru: "Избыток жирных черных семечек и арахиса в скорлупе (нагрузка на печень компактной птицы)",
+        uz: "Ko‘p miqdordagi yog‘li qora pista va po‘choqli yeryong‘oq (jigarga og‘irlik qiladi)",
+        en: "Heavy black-sunflower diets or in-shell peanuts (hepatic lipid and Aspergillus risk)",
+      },
+    ],
+    dailyRoutine: [
+      {
+        timeOfDay: {
+          ru: "07:30 – 09:30",
+          uz: "07:30 – 09:30",
+          en: "07:30 – 09:30",
+        },
+        title: {
+          ru: "Утренний свист, душ-роса и «серфинг»",
+          uz: "Tonggi hushtak, iliq suv purkash va «serfing»",
+          en: "Morning whistles, warm mist & towel surfing",
+        },
+        description: {
+          ru: "Бодрое приветствие лапкой, завтрак из проростков и овощей, легкое опрыскивание теплой водой и любимое скольжение грудкой по чистому полотенцу или листьям салата.",
+          uz: "Panjani ko‘tarib salomlashish, sabzavot va maysalardan nonushta, iliq suv purkash va yumshoq sochiq ustida zavqli sirpanish.",
+          en: "Cheerful foot waves, fresh sprout-and-veggie breakfast, a warm mist spritz, and enthusiastic chest-surfing across a clean cotton towel.",
+        },
+      },
+      {
+        timeOfDay: {
+          ru: "10:00 – 17:30",
+          uz: "10:00 – 17:30",
+          en: "10:00 – 17:30",
+        },
+        title: {
+          ru: "Акробатика с «ножными» игрушками и фуражировка",
+          uz: "Oyoq o‘yinchoqlari bilan akrobatika va ozuqa izlash",
+          en: "Foot-toy acrobatics & foraging circuits",
+        },
+        description: {
+          ru: "Днем в вольере каик разбирает бумажные свертки с гранулами, висит на канатах и играет на деревянной полке с легкими кубиками из бальзы и сосновыми шишками.",
+          uz: "Kunduzi kaik qog‘oz o‘ramlardagi granulalarni ochadi, arqonlarda osilib o‘ynaydi va yog‘och supachada yengil kubiklar bilan mashg‘ul bo‘ladi.",
+          en: "Midday solo play tearing paper foraging packets, swinging from sisal ropes, and juggling lightweight balsa cubes on its platform perch.",
+        },
+      },
+      {
+        timeOfDay: {
+          ru: "18:00 – 20:30",
+          uz: "18:00 – 20:30",
+          en: "18:00 – 20:30",
+        },
+        title: {
+          ru: "Вечерние трюки на столе и 12 часов тихого сна",
+          uz: "Kechki o‘yinlar, erkalash va 12 soatlik sokin uyqu",
+          en: "Tabletop trick session, cuddles & 12h dark rest",
+        },
+        description: {
+          ru: "Марш и прыжки вместе с семьей, 10 минут изучения новых трюков, спокойное почесывание щечек (когда птица уже выплеснула энергию) и отбой в затемненной клетке.",
+          uz: "Oila davrasida quvnoq o‘yinlar, yangi tryuklar o‘rganish, charchagach yonoqlarini qashlatib erkalash va qorong‘i qafasda tinch uyqu.",
+          en: "Interactive tabletop play and trick training with the family, calm cheek scratches once energy winds down, then lights-out by 20:30.",
+        },
+      },
+    ],
+    careTips: [
+      {
+        title: {
+          ru: "Корзинка легких «игрушек для лапок» (Foot Toys)",
+          uz: "Panjada ushlab o‘ynaladigan yengil o‘yinchoqlar savatchasi",
+          en: "Keep a dedicated basket of lightweight foot-toys",
+        },
+        description: {
+          ru: "Поставьте на полку в клетке неглубокую кормушку-корзинку с деревянными бусинами, пробками из бальзы, кусочками лозы и шишками — каики обожают брать предметы в лапу и играть с ними лежа на спине.",
+          uz: "Qafasdagi yog‘och supachaga yengil yog‘och kubiklar, novda bo‘laklari va qubbalar solingan savatcha qo‘ying — kaiklar ularni panjasida ushlab chalqancha o‘ynashni yaxshi ko‘radi.",
+          en: "Place a shallow basket of balsa blocks, vine balls, and pine cones next to a flat perch—Caiques love picking items up to wrestle on their backs.",
+        },
+      },
+      {
+        title: {
+          ru: "Управляйте азартом («перевозбуждением» в игре)",
+          uz: "O‘yin paytidagi kuchli hayajonni yumshoq boshqaring",
+          en: "Read play-excitement cues and pace roughhousing",
+        },
+        description: {
+          ru: "Как и разыгравшийся щенок, увлеченный каик может прихватить палец клювом сильнее, чем хотел. Если зрачки быстро сужаются, а движения стали резкими — переключите клюв на деревянную игрушку и сделайте 2-минутную паузу.",
+          uz: "Xuddi qizishib ketgan kuchukcha kabi, o‘yinga berilgan kaik barmoqni qattiqroq tishlab olishi mumkin. Bunday paytda unga darhol yog‘och o‘yinchoq tutqazib, 2 daqiqa sokin tanaffus bering.",
+          en: "Like an exuberant puppy, a wrestling Caique can get over-amped; when eye-pinning intensifies, redirect the beak onto a wooden foot-toy for a calm two-minute breather.",
+        },
+      },
+      {
+        title: {
+          ru: "Отдельные прогулки от птиц других видов",
+          uz: "Boshqa turdagi to‘tilardan alohida sayr qildiring",
+          en: "Supervise strictly—never mix unsupervised with other species",
+        },
+        description: {
+          ru: "Каики великолепно живут в паре с другим каиком, но совершенно не осознают свой компактный размер и могут бесстрашно задирать даже крупного Жако или Какаду. Выгуливайте разные виды раздельно.",
+          uz: "Kaiklar boshqa kaik bilan ajoyib juft bo‘ladi, ammo o‘z kichik o‘lchamini his qilmay yirik Jako yoki Kakaduga ham dadil tashlanishi mumkin — turli turlarni alohida uchiring.",
+          en: "Caiques thrive solo or in Caique pairs, yet carry zero size-awareness around other genera and may boldly challenge a Grey or Cockatoo—always separate out-of-cage time.",
+        },
+      },
+    ],
+    essentialChecklist: [
+      {
+        item: {
+          ru: "Просторный прямоугольный вольер с горизонтальными прутьями (шаг 15–18 мм)",
+          uz: "Gorizontal panjarali keng to‘rtburchak qafas (sim oralig‘i 15–18 mm)",
+          en: "Rectangular climbing cage with horizontal bars (15–18 mm spacing)",
+        },
+        note: {
+          ru: "С надежными замками-карабинами: каики быстро учатся поднимать простые дверцы",
+          uz: "Mustahkam qulfli eshiklar bilan — kaiklar oddiy ilgaklarni tez ochishni o‘rganadi",
+          en: "Equipped with positive-latch doors—clever Caiques lift simple slide gates easily",
+        },
+        priority: "essential",
+      },
+      {
+        item: {
+          ru: "Широкая деревянная полочка-лежанка внутри вольера",
+          uz: "Qafas ichiga o‘rnatiladigan keng tekis yog‘och supacha",
+          en: "Flat natural hardwood platform perch inside the cage",
+        },
+        note: {
+          ru: "Любимая площадка каика для борьбы с игрушками лежа на спине и дневного отдыха",
+          uz: "Chalqancha yotib o‘yinchoq o‘ynash va dam olish uchun sevimli joy",
+          en: "Essential stage for safe back-rolling acrobatics and afternoon naps",
+        },
+        priority: "essential",
+      },
+      {
+        item: {
+          ru: "Набор легких разгрызаемых игрушек для лапок (бальза, лоза, сосновые шишки)",
+          uz: "Panjada o‘ynaladigan tabiiy yog‘och kubiklar, novda sharlar va qubbalar to‘plami",
+          en: "Assortment of shreddable balsa, vine & pine-cone foot toys",
+        },
+        note: {
+          ru: "Меняйте 2–3 предмета каждые несколько дней для поддержания интереса",
+          uz: "Qiziqish so‘nmasligi uchun har 3–4 kunda almashtirib turing",
+          en: "Rotate 2–3 pieces every few days to satisfy high foraging drive",
+        },
+        priority: "essential",
+      },
+      {
+        item: {
+          ru: "Мелкодисперсный пульверизатор + отдельное мягкое хлопковое полотенце для «серфинга»",
+          uz: "Mayda suv purkagich va cho‘milgandan so‘ng «serfing» uchun yumshoq paxtali sochiq",
+          en: "Fine-mist spray bottle + dedicated loop-free cotton surfing towel",
+        },
+        note: {
+          ru: "Выбирайте плотную ткань без длинных вытянутых петель, чтобы коготки не цеплялись",
+          uz: "Tirnoqlar ilinib qolmasligi uchun uzun ilmoqsiz zich mato tanlang",
+          en: "Use tight-weave or microfiber-free flat cotton so claws glide smoothly without snagging",
+        },
+        priority: "essential",
+      },
+      {
+        item: {
+          ru: "Стартовый запас зерновой базы для замачивания и фруктово-орехового микса ParroVibe",
+          uz: "ParroVibe ivitiladigan don asosi va tropik meva-yong‘oqli aralashmasi",
+          en: "Starter pack of ParroVibe sprouting grain base & tropical fruit-nut blend",
+        },
+        note: {
+          ru: "Сбалансированная энергия без пыли и жирных черных семечек",
+          uz: "Changsiz va ortiqcha yog‘siz muvozanatli ozuqa",
+          en: "Clean, dust-free nutrition tailored for active South American parrots",
+        },
+        priority: "recommended",
+      },
+    ],
+    faq: [
+      {
+        question: {
+          ru: "Сильно ли шумят каики в обычной городской квартире?",
+          uz: "Kaiklar shahar kvartirasida qattiq shovqin qiladimi?",
+          en: "Are Caiques loud in a standard city apartment?",
+        },
+        answer: {
+          ru: "По громкости каики значительно тише Ара и Какаду. Большую часть дня они издают мелодичные свисты, смешные «мультяшные» звуки, бульканье и имитируют бытовые сигналы. Звонкий контактный клич возможен утром и вечером по 5–10 минут, но в закрытой комнате он не беспокоит соседей за стеной.",
+          uz: "Ovoz balandligi bo‘yicha kaiklar Ara va Kakadudan ancha sokinroq. Kun davomida ular asosan yoqimli hushtaklar va kulgili tovushlar chiqaradi; ertalab va kechqurun qisqa chaqiriq ovozi bo‘lishi mumkin, biroq qo‘shnilarga xalaqit bermaydi.",
+          en: "Caiques are dramatically quieter than Macaws or Cockatoos. Most of their repertoire consists of cheerful whistles, comical squeaks, and household sound effects, with brief morning/evening contact calls rarely carrying past apartment walls.",
+        },
+      },
+      {
+        question: {
+          ru: "Умеют ли каики разговаривать человеческими словами?",
+          uz: "Kaiklar odamdek so‘zlashni o‘rganadimi?",
+          en: "Do Caiques learn to speak human words?",
+        },
+        answer: {
+          ru: "Каиков заводят не ради длинных диалогов (в этом непревзойденны Жако), а ради невероятной цирковой пластики и игр. Каик может выучить 5–15 коротких задорных слов («Привет!», свое имя, смех хозяина), но его главный талант — безупречно насвистывать мелодии и выполнять десятки физических трюков.",
+          uz: "Kaiklar uzun suhbatlardan ko‘ra (bu borada Jako yetakchi) o‘zining akrobatik o‘yinlari bilan mashhur. Ular 5–15 ta qisqa so‘z va kulgini yodlab olishi mumkin, asosiy iste’dodi esa kuylarni hushtakda chalish va o‘nlab jismoniy tryuklardir.",
+          en: "Rather than long spoken sentences (the domain of African Greys), Caiques shine at physical comedy—mastering 5–15 punchy words and laughs alongside intricate whistled melodies and dozens of acrobatic tricks.",
+        },
+      },
+      {
+        question: {
+          ru: "В чем разница по характеру между Черноголовым и Рыжеголовым (Белобрюхим) каиком?",
+          uz: "Qora boshli va Olovrang boshli (Oq qorinli) kaikning xarakterida farq bormi?",
+          en: "Do Black-headed and Apricot-headed White-bellied Caiques differ in personality?",
+        },
+        answer: {
+          ru: "Оба вида на 95% схожи по игривости, размеру, рациону и любви к кувыркам на спине! Рыжеголовые каики часто считаются чуть более нежными в руках, а черноголовые — чуть более комично-дерзкими исследователями и виртуозными свистунами. Более того, выросшие вместе черноголовый и рыжеголовый каики становятся лучшими друзьями.",
+          uz: "Har ikkala tur o‘ynoqiligi, o‘lchami va oziqlanishi bo‘yicha 95% o‘xshash! Olovrang boshli kaiklar qo‘lda biroz muloyimroq, qora boshlilari esa hushtak chalishga va kashfiyotlarga biroz usta sanaladi. Birga o‘sgan ikki tur vakili ajoyib qadrdon do‘st bo‘lib yashaydi.",
+          en: "Both share 95% of the same playful, back-rolling DNA and identical care! Keepers often describe Apricot-headed Caiques as slightly extra cuddly and Black-headed Caiques as slightly bolder whistle-virtuosos—and raised together, the two form inseparable best-friend pairs.",
+        },
+      },
+      {
+        question: {
+          ru: "Есть ли у каиков перьевая пудра (аллергенная пыль)?",
+          uz: "Kaiklarda allergiya chaqiruvchi pat kukuni bo‘ladimi?",
+          en: "Do Caiques produce allergenic feather powder down?",
+        },
+        answer: {
+          ru: "Нет! В отличие от Какаду и Жако, у южноамериканских каиков отсутствуют пудровые пуховые перья — вместо них работает копчиковая железа, а чистоту белой грудки птица поддерживает купанием и «серфингом» по влажным листьям.",
+          uz: "Yo‘q! Kakadu va Jakodan farqli o‘laroq, Janubiy Amerika kaiklarida pat kukuni umuman bo‘lmaydi — ular oppoq ko‘krak patlarini cho‘milish va nam barglarga ishqalanish orqali toza saqlaydi.",
+          en: "None at all! Unlike Old World Cockatoos and African Greys, South American Caiques produce zero powder down, keeping their plumage sleek through preen-gland oils, mist showers, and leaf-surfing.",
         },
       },
     ],

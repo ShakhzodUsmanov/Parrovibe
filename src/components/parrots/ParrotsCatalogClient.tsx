@@ -33,17 +33,18 @@ import { cn, formatPrice } from "@/lib/utils";
 
 type SpeciesFilterValue = "all" | ParrotSpeciesId;
 
-const FILTER_OPTIONS: readonly SpeciesFilterValue[] = [
-  "all",
+const BASE_SPECIES_FILTERS: readonly ParrotSpeciesId[] = [
   "jaco",
   "ara",
   "cockatoo",
+  "caique",
 ] as const;
 
 const SPECIES_ACCENT: Record<ParrotSpeciesId, MediaAccent> = {
   jaco: "coral",
   ara: "turquoise",
   cockatoo: "botanical",
+  caique: "coral",
 };
 
 const SPECIES_TAG_STYLE: Record<ParrotSpeciesId, string> = {
@@ -51,6 +52,7 @@ const SPECIES_TAG_STYLE: Record<ParrotSpeciesId, string> = {
   ara: "border-plumage-turquoise/40 text-plumage-turquoise bg-[#06110D]/85",
   cockatoo:
     "border-plumage-botanical/40 text-plumage-botanical bg-[#06110D]/85",
+  caique: "border-[#FF6B35]/45 text-[#FF8A5B] bg-[#06110D]/85",
 };
 
 /**
@@ -293,14 +295,22 @@ export function ParrotsCatalogClient() {
   const [selectedSpecies, setSelectedSpecies] =
     useState<SpeciesFilterValue>("all");
 
-  const countsBySpecies = useMemo(() => {
+  const countsBySpecies = useMemo<Record<SpeciesFilterValue, number>>(() => {
     return {
       all: PARROT_LISTINGS.length,
       jaco: PARROT_LISTINGS.filter((p) => p.species === "jaco").length,
       ara: PARROT_LISTINGS.filter((p) => p.species === "ara").length,
       cockatoo: PARROT_LISTINGS.filter((p) => p.species === "cockatoo").length,
+      caique: PARROT_LISTINGS.filter((p) => p.species === "caique").length,
     };
   }, []);
+
+  const filterOptions = useMemo<SpeciesFilterValue[]>(() => {
+    const activeSpecies = BASE_SPECIES_FILTERS.filter(
+      (sp) => sp !== "caique" || countsBySpecies.caique > 0
+    );
+    return ["all", ...activeSpecies];
+  }, [countsBySpecies]);
 
   const filteredParrots = useMemo(() => {
     if (selectedSpecies === "all") {
@@ -356,7 +366,7 @@ export function ParrotsCatalogClient() {
             aria-label={tCatalog("filterLabel")}
             className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-subtle bg-jungle-surface/80 p-1.5 backdrop-blur-md"
           >
-            {FILTER_OPTIONS.map((option) => {
+            {filterOptions.map((option) => {
               const isActive = selectedSpecies === option;
               const count = countsBySpecies[option];
 

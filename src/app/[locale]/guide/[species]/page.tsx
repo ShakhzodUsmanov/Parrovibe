@@ -10,8 +10,10 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { CaiqueAtlasSection } from "@/components/guide/CaiqueAtlasSection";
 import { CinematicSpeciesHeader } from "@/components/guide/CinematicSpeciesHeader";
 import { getGuideAccentPalette } from "@/components/guide/guide-theme";
+import { JacoAtlasSection } from "@/components/guide/JacoAtlasSection";
 import { MacawAtlasSection } from "@/components/guide/MacawAtlasSection";
 import {
   SpeciesAnchorNav,
@@ -23,7 +25,15 @@ import {
 import { TelegramIcon } from "@/components/icons/SocialIcons";
 import { ParrotShowcaseCard } from "@/components/parrots/ParrotShowcaseCard";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import {
+  CAIQUE_FAMILY_HERO_MEDIA,
+  CAIQUE_VARIETIES,
+} from "@/data/caique-varieties";
 import { buildFeedOrderLink, HOUSE_FEED_PRODUCTS } from "@/data/feed";
+import {
+  JACO_FAMILY_HERO_MEDIA,
+  JACO_VARIETIES,
+} from "@/data/jaco-varieties";
 import {
   MACAW_FAMILY_HERO_MEDIA,
   MACAW_VARIETIES,
@@ -108,13 +118,32 @@ export default async function SpeciesGuideDetailPage({
     locale: typedLocale,
     namespace: "macawAtlas",
   });
+  const tCaique = await getTranslations({
+    locale: typedLocale,
+    namespace: "caiqueAtlas",
+  });
+  const tJaco = await getTranslations({
+    locale: typedLocale,
+    namespace: "jacoAtlas",
+  });
 
+  const isJacoFamily = guide.slug === "jaco";
   const isAraFamily = guide.slug === "ara";
+  const isCaiqueFamily = guide.slug === "caique";
   const palette = getGuideAccentPalette(guide.themeAccent);
 
   const chapters: AnchorChapter[] = [
+    ...(isJacoFamily
+      ? [
+          { id: "jaco-atlas", label: tJaco("exploreAtlasBtn") },
+          { id: "jaco-gallery", label: tJaco("navGallery") },
+        ]
+      : []),
     ...(isAraFamily
       ? [{ id: "macaw-atlas", label: tAtlas("exploreAtlasBtn") }]
+      : []),
+    ...(isCaiqueFamily
+      ? [{ id: "caique-atlas", label: tCaique("exploreAtlasBtn") }]
       : []),
     { id: "overview", label: t("navOverview") },
     { id: "metrics", label: t("navMetrics") },
@@ -175,49 +204,60 @@ export default async function SpeciesGuideDetailPage({
     jaco: ["#FF4D2E", "#9AB0A4", "#F4F7F5"],
     ara: ["#FF4D2E", "#00C2FF", "#4ADE80"],
     cockatoo: ["#A3E635", "#F4F7F5", "#4ADE80"],
+    caique: ["#FF6B35", "#4ADE80", "#FACC15"],
   };
   const chromaticColors =
     heroChromaticMap[guide.slug] ?? ["#4ADE80", "#00C2FF", "#FF4D2E"];
 
+  const headerDisplayWord = isJacoFamily
+    ? tJaco("overviewDisplayWord")
+    : isAraFamily
+      ? tAtlas("overviewDisplayWord")
+      : isCaiqueFamily
+        ? tCaique("overviewDisplayWord")
+        : guide.slug.toUpperCase();
+
+  const headerHeadline = isJacoFamily
+    ? tJaco("overviewHeroHeadline")
+    : isAraFamily
+      ? tAtlas("overviewHeroHeadline")
+      : isCaiqueFamily
+        ? tCaique("overviewHeroHeadline")
+        : guide.name[typedLocale].toUpperCase();
+
+  const headerQuote = isJacoFamily
+    ? tJaco("overviewHeroQuote")
+    : isAraFamily
+      ? tAtlas("overviewHeroQuote")
+      : isCaiqueFamily
+        ? tCaique("overviewHeroQuote")
+        : guide.tagline[typedLocale];
+
+  const headerMedia = isJacoFamily
+    ? JACO_FAMILY_HERO_MEDIA
+    : isAraFamily
+      ? MACAW_FAMILY_HERO_MEDIA
+      : isCaiqueFamily
+        ? CAIQUE_FAMILY_HERO_MEDIA
+        : guide.heroImage;
+
   return (
     <main className="relative overflow-x-clip pb-24">
       {/* ====================================================================
-          ПОЛНОЭКРАННЫЙ КИНЕМАТОГРАФИЧНЫЙ HEADER ВИДА / СЕМЕЙСТВА АРА
+          ПОЛНОЭКРАННЫЙ КИНЕМАТОГРАФИЧНЫЙ HEADER ВИДА / СЕМЕЙСТВА АРА ИЛИ КАИКОВ
          ==================================================================== */}
       <CinematicSpeciesHeader
         indexNumber={`0${speciesIndex + 1}`}
         totalCount={`0${SPECIES_GUIDES.length}`}
-        displayWord={
-          isAraFamily
-            ? tAtlas("overviewDisplayWord")
-            : guide.slug.toUpperCase()
-        }
+        displayWord={headerDisplayWord}
         chromaticColors={chromaticColors}
         badgeText={guide.originRegion[typedLocale]}
         latinOrFormula={guide.latinName}
-        headline={
-          isAraFamily
-            ? tAtlas("overviewHeroHeadline")
-            : guide.name[typedLocale].toUpperCase()
-        }
-        quote={
-          isAraFamily
-            ? tAtlas("overviewHeroQuote")
-            : guide.tagline[typedLocale]
-        }
-        imageSrc={
-          isAraFamily ? MACAW_FAMILY_HERO_MEDIA.src : guide.heroImage.src
-        }
-        imageAlt={
-          isAraFamily
-            ? MACAW_FAMILY_HERO_MEDIA.alt[typedLocale]
-            : guide.heroImage.alt[typedLocale]
-        }
-        imageFormatHint={
-          isAraFamily
-            ? MACAW_FAMILY_HERO_MEDIA.formatHint
-            : guide.heroImage.formatHint
-        }
+        headline={headerHeadline}
+        quote={headerQuote}
+        imageSrc={headerMedia.src}
+        imageAlt={headerMedia.alt[typedLocale]}
+        imageFormatHint={headerMedia.formatHint}
         breadcrumbs={[
           { label: t("breadcrumbHome"), href: "/" },
           { label: t("breadcrumbHub"), href: "/guide" },
@@ -228,12 +268,44 @@ export default async function SpeciesGuideDetailPage({
           href: "/guide",
         }}
         actionsSlot={
-          isAraFamily ? (
+          isJacoFamily ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {JACO_VARIETIES.map((v) => (
+                <Link
+                  key={v.id}
+                  href={`/guide/jaco/${v.slug}`}
+                  className="glass-deep inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs text-ink-primary transition-colors hover:border-plumage-botanical/60 hover:text-plumage-botanical"
+                >
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: v.chromaticColors[0] }}
+                  />
+                  <span>{v.shortName[typedLocale]}</span>
+                </Link>
+              ))}
+            </div>
+          ) : isAraFamily ? (
             <div className="flex flex-wrap items-center gap-2">
               {MACAW_VARIETIES.map((v) => (
                 <Link
                   key={v.id}
                   href={`/guide/ara/${v.slug}`}
+                  className="glass-deep inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs text-ink-primary transition-colors hover:border-plumage-botanical/60 hover:text-plumage-botanical"
+                >
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: v.chromaticColors[0] }}
+                  />
+                  <span>{v.shortName[typedLocale]}</span>
+                </Link>
+              ))}
+            </div>
+          ) : isCaiqueFamily ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {CAIQUE_VARIETIES.map((v) => (
+                <Link
+                  key={v.id}
+                  href={`/guide/caique/${v.slug}`}
                   className="glass-deep inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs text-ink-primary transition-colors hover:border-plumage-botanical/60 hover:text-plumage-botanical"
                 >
                   <span
@@ -256,9 +328,23 @@ export default async function SpeciesGuideDetailPage({
           shortTitle: nextGuide.shortName[typedLocale],
           href: `/guide/${nextGuide.slug}`,
         }}
-        scrollTargetId={isAraFamily ? "macaw-atlas" : "overview"}
+        scrollTargetId={
+          isJacoFamily
+            ? "jaco-atlas"
+            : isAraFamily
+              ? "macaw-atlas"
+              : isCaiqueFamily
+                ? "caique-atlas"
+                : "overview"
+        }
         scrollLabel={
-          isAraFamily ? tAtlas("exploreAtlasBtn") : tAtlas("scrollDossier")
+          isJacoFamily
+            ? tJaco("exploreAtlasBtn")
+            : isAraFamily
+              ? tAtlas("exploreAtlasBtn")
+              : isCaiqueFamily
+                ? tCaique("exploreAtlasBtn")
+                : tAtlas("scrollDossier")
         }
         stats={[
           {
@@ -277,11 +363,17 @@ export default async function SpeciesGuideDetailPage({
       />
 
       <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 xl:px-14">
-        {/* АТЛАС 4 ПРИРОДНЫХ ВИДОВ И 3 ГИБРИДОВ АРА (рендерится на /guide/ara перед общими правилами ухода) */}
+        {/* АТЛАС ВИДОВ ЖАКО, АРА ИЛИ КАИКОВ (рендерится перед общими правилами ухода) */}
+        {isJacoFamily ? <JacoAtlasSection /> : null}
         {isAraFamily ? <MacawAtlasSection /> : null}
+        {isCaiqueFamily ? <CaiqueAtlasSection /> : null}
 
         {/* Мобильная sticky-навигация по главам */}
-        <div className={isAraFamily ? "pt-10" : undefined}>
+        <div
+          className={
+            isJacoFamily || isAraFamily || isCaiqueFamily ? "pt-10" : undefined
+          }
+        >
           <SpeciesAnchorNav
             chapters={chapters}
             currentSlug={guide.slug}

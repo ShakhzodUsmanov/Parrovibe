@@ -232,59 +232,6 @@ html.lenis body {
   background-size: 180px 180px;
 }
 
-/* Деликатная 2D-анимация тропической дымки и росы в Hero (чистый GPU transform + opacity) */
-@keyframes canopyMistDrift {
-  0% {
-    transform: translate3d(-3%, 0%, 0) scale(1);
-    opacity: 0.34;
-  }
-  50% {
-    transform: translate3d(3%, -2%, 0) scale(1.05);
-    opacity: 0.54;
-  }
-  100% {
-    transform: translate3d(-3%, 0%, 0) scale(1);
-    opacity: 0.34;
-  }
-}
-
-@keyframes tropicalDewFall {
-  0% {
-    transform: translate3d(0, -18px, 0);
-    opacity: 0;
-  }
-  30% {
-    opacity: 0.55;
-  }
-  100% {
-    transform: translate3d(0, 110px, 0);
-    opacity: 0;
-  }
-}
-
-.animate-canopy-mist {
-  animation: canopyMistDrift 14s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.animate-tropical-dew {
-  animation: tropicalDewFall 5.5s linear infinite;
-  will-change: transform, opacity;
-}
-
-@keyframes scrollCuePulse {
-  0% {
-    transform: translate3d(0, -100%, 0);
-  }
-  100% {
-    transform: translate3d(0, 220%, 0);
-  }
-}
-
-.animate-scroll-cue {
-  animation: scrollCuePulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
 /* Уважение к системной настройке prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,

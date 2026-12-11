@@ -35,12 +35,13 @@ export interface LocalizedString {
 export type CurrencyCode = "UZS" | "USD";
 
 /**
- * Стартовые виды крупных экзотических попугаев в ParroVibe.
+ * Основные виды экзотических попугаев в ParroVibe.
  * - `jaco` — Жако (Африканский серый попугай)
- * - `ara` — Ара (Сине-желтый, Зеленокрылый и др.)
+ * - `ara` — Ара (Сине-желтый, Зеленокрылый, Скарлет и гибриды)
  * - `cockatoo` — Какаду (Желтохохлый, Молуккский и др.)
+ * - `caique` — Каик (Черноголовый и Белобрюхий / Рыжеголовый каик)
  */
-export type ParrotSpeciesId = "jaco" | "ara" | "cockatoo";
+export type ParrotSpeciesId = "jaco" | "ara" | "cockatoo" | "caique";
 
 /**
  * Описание медиа-файла с подсказкой формата для системы плейсхолдеров `<MediaFrame />`.

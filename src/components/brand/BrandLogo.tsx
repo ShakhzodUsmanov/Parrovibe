@@ -8,78 +8,60 @@ interface BrandLogoProps {
 }
 
 /**
- * Фирменный минималистичный логотип ParroVibe (временный геометрический знак + журнальная типографика).
- *
- * КАК ЗАМЕНИТЬ ПОЗЖЕ:
- * Когда появится финальный логотип бренда, замените `<svg>` внутри этого компонента
- * (или подключите `/images/brand/logo.svg`) — он автоматически обновится в Header, MobileMenu и Footer.
+ * Лаконичный логотип ParroVibe: плоский геометрический знак + спокойная текстовая марка в один тон.
+ * Заменяется в одном месте при подключении финального векторного знака `/images/brand/logo.svg`.
  */
 export function BrandLogo({
   size = "md",
   showDescriptor = false,
-  descriptorText = "TASHKENT",
+  descriptorText = "Ташкент",
   className,
 }: BrandLogoProps) {
   const iconDimensions = {
-    sm: "h-8 w-8",
-    md: "h-10 w-10",
-    lg: "h-12 w-12",
+    sm: "h-6 w-6",
+    md: "h-7 w-7",
+    lg: "h-8 w-8",
   }[size];
 
   const wordmarkSize = {
-    sm: "text-base",
-    md: "text-lg md:text-xl",
-    lg: "text-xl md:text-2xl",
+    sm: "text-[15px]",
+    md: "text-[17px]",
+    lg: "text-xl",
   }[size];
 
   return (
-    <span className={cn("inline-flex items-center gap-3 select-none group", className)}>
-      {/* Архитектурный геометрический знак: силуэт крыла/клюва Ара + ботаническая дуга + коралловая точка */}
-      <span
-        className={cn(
-          "relative inline-flex shrink-0 items-center justify-center rounded-xl border border-strong bg-jungle-card/90 shadow-inner transition-transform duration-300 ease-editorial group-hover:scale-[1.04]",
-          iconDimensions
-        )}
+    <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
+      <svg
+        viewBox="0 0 32 32"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
+        className={cn("shrink-0", iconDimensions)}
       >
-        <svg
-          viewBox="0 0 40 40"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-[68%] w-[68%]"
-        >
-          {/* Изумрудная ботаническая дуга пера */}
-          <path
-            d="M10 29C10 18.5066 18.5066 10 29 10V16.5C22.0964 16.5 16.5 22.0964 16.5 29H10Z"
-            fill="#4ADE80"
-            fillOpacity="0.88"
-          />
-          {/* Главная геометрическая дуга клюва/гребня */}
-          <path
-            d="M10 11H21.5C26.7467 11 31 15.2533 31 20.5C31 25.7467 26.7467 30 21.5 30H18.5V23.8H21.2C23.1882 23.8 24.8 22.1882 24.8 20.2C24.8 18.2118 23.1882 16.6 21.2 16.6H10V11Z"
-            fill="#F4F7F5"
-          />
-          {/* Акцентная кораллово-алая точка оперения Ара */}
-          <circle cx="28.5" cy="11.5" r="3.2" fill="#FF4D2E" />
-        </svg>
-      </span>
+        {/* Чистый плоский силуэт крыла и профиля попугая без градиентных плиток и свечений */}
+        <path
+          d="M6 25C6 15.6112 13.6112 8 23 8V13.5C16.6487 13.5 11.5 18.6487 11.5 25H6Z"
+          fill="#9EB0A6"
+        />
+        <path
+          d="M6 8H17C21.6944 8 25.5 11.8056 25.5 16.5C25.5 21.1944 21.6944 25 17 25H14.5V19.8H16.8C18.6225 19.8 20.1 18.3225 20.1 16.5C20.1 14.6775 18.6225 13.2 16.8 13.2H6V8Z"
+          fill="#F4F7F5"
+        />
+        {/* Один теплый акцентный штрих — абрикосово-коралловый хохолок каика */}
+        <circle cx="24.5" cy="8.5" r="2.5" fill="#FF6B35" />
+      </svg>
 
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-display font-bold uppercase tracking-[-0.035em] text-ink-primary",
+            "font-display font-medium tracking-[-0.02em] text-ink-primary",
             wordmarkSize
           )}
         >
-          PARRO
-          <span className="text-plumage-botanical transition-colors duration-300 group-hover:text-plumage-coral">
-            VIBE
-          </span>
+          ParroVibe
         </span>
         {showDescriptor ? (
-          <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-muted">
-            {descriptorText}
-          </span>
+          <span className="mt-1 text-xs text-ink-muted">{descriptorText}</span>
         ) : null}
       </span>
     </span>

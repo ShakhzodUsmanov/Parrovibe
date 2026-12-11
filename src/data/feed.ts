@@ -75,7 +75,7 @@ export const HOUSE_FEED_PRODUCTS: ParrotFeedProduct[] = [
     },
     price: 95000,
     currency: "UZS",
-    targetSpecies: ["jaco", "ara", "cockatoo"],
+    targetSpecies: ["jaco", "ara", "cockatoo", "caique"],
     ingredients: [
       {
         name: {
@@ -179,7 +179,7 @@ export const HOUSE_FEED_PRODUCTS: ParrotFeedProduct[] = [
     },
     price: 145000,
     currency: "UZS",
-    targetSpecies: ["ara", "jaco", "cockatoo"],
+    targetSpecies: ["ara", "jaco", "cockatoo", "caique"],
     ingredients: [
       {
         name: {
@@ -275,7 +275,7 @@ export const HOUSE_FEED_PRODUCTS: ParrotFeedProduct[] = [
     },
     price: 85000,
     currency: "UZS",
-    targetSpecies: ["jaco", "cockatoo", "ara"],
+    targetSpecies: ["jaco", "cockatoo", "ara", "caique"],
     ingredients: [
       {
         name: {

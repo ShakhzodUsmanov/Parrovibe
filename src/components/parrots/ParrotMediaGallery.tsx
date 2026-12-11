@@ -55,6 +55,7 @@ const SPECIES_ACCENT: Record<ParrotSpeciesId, MediaAccent> = {
   jaco: "coral",
   ara: "turquoise",
   cockatoo: "botanical",
+  caique: "coral",
 };
 
 /**
