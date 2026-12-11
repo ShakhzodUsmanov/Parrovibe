@@ -1,0 +1,298 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+/* ==========================================================================
+   PARROVIBE — DARK JUNGLE EDITORIAL DESIGN SYSTEM
+   Строго без золотых / металлических и шаблонных фиолетовых градиентов.
+   ========================================================================== */
+
+:root {
+  /* Глубокие влажные джунгли (Backgrounds) */
+  --bg-canvas: #06110d;
+  --bg-surface: #0b1d16;
+  --bg-card: #10261d;
+  --bg-card-hover: #153126;
+
+  /* Опциональный светлый журнальный контраст (Editorial Light Block) */
+  --bg-editorial-light: #f2f4f0;
+  --text-editorial-dark: #091712;
+
+  /* Типографика */
+  --text-primary: #f4f7f5;
+  --text-secondary: #9ab0a4;
+  --text-muted: #5e7569;
+
+  /* Природные акценты оперения попугаев */
+  --accent-coral: #ff4d2e;
+  --accent-coral-hover: #ff664b;
+  --accent-botanical: #4ade80;
+  --accent-lime: #84cc16;
+  --accent-turquoise: #00c2ff;
+
+  /* Границы и поверхности Glassmorphism */
+  --border-subtle: rgba(180, 230, 200, 0.08);
+  --border-strong: rgba(180, 230, 200, 0.16);
+  --border-accent: rgba(255, 77, 46, 0.36);
+  --glass-surface: rgba(16, 38, 29, 0.66);
+  --glass-deep: rgba(6, 17, 13, 0.78);
+
+  /* Размеры обрамления (Framing Bars на Desktop) */
+  --frame-rail-width: 4.25rem;
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--text-primary);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+/* Базовый сброс и настройка документа */
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  color-scheme: dark;
+  scroll-behavior: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  selection-background-color: var(--accent-coral);
+}
+
+::selection {
+  background-color: rgba(255, 77, 46, 0.88);
+  color: #f4f7f5;
+}
+
+/* Кастомный тонкий скроллбар в стиле Dark Jungle */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(154, 176, 164, 0.24);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-botanical);
+}
+
+@supports (scrollbar-width: thin) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(154, 176, 164, 0.26) var(--bg-canvas);
+  }
+}
+
+/* Поддержка Lenis Smooth Scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   ЖУРНАЛЬНАЯ ТИПОГРАФИКА (EDITORIAL TYPOGRAPHY)
+   ========================================================================== */
+
+.editorial-hero-word {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+.editorial-h1 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.15rem, 4.6vw, 4.5rem);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+}
+
+.editorial-h2 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.65rem, 3.2vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.editorial-h3 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.editorial-eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.editorial-lead {
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.editorial-price {
+  font-family: var(--font-mono), monospace;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   GLASSMORPHISM, BENTO SURFACES & ORGANIC GRAIN OVERLAY
+   ========================================================================== */
+
+.glass-panel {
+  background: var(--glass-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-deep {
+  background: var(--glass-deep);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+}
+
+.bento-surface {
+  background: linear-gradient(
+    160deg,
+    rgba(16, 38, 29, 0.92) 0%,
+    rgba(11, 29, 22, 0.96) 100%
+  );
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 24px 64px -24px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 0 rgba(180, 230, 200, 0.07);
+  transition:
+    border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-surface:hover {
+  border-color: var(--border-strong);
+}
+
+.editorial-light-block {
+  background-color: var(--bg-editorial-light);
+  color: var(--text-editorial-dark);
+}
+
+/* Текстура пленочного зерна (SVG noise opacity ~3%, без нагрузки на GPU/сеть) */
+.jungle-grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  opacity: 0.032;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Деликатная 2D-анимация тропической дымки и росы в Hero (чистый GPU transform + opacity) */
+@keyframes canopyMistDrift {
+  0% {
+    transform: translate3d(-3%, 0%, 0) scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.05);
+    opacity: 0.54;
+  }
+  100% {
+    transform: translate3d(-3%, 0%, 0) scale(1);
+    opacity: 0.34;
+  }
+}
+
+@keyframes tropicalDewFall {
+  0% {
+    transform: translate3d(0, -18px, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(0, 110px, 0);
+    opacity: 0;
+  }
+}
+
+.animate-canopy-mist {
+  animation: canopyMistDrift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-tropical-dew {
+  animation: tropicalDewFall 5.5s linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes scrollCuePulse {
+  0% {
+    transform: translate3d(0, -100%, 0);
+  }
+  100% {
+    transform: translate3d(0, 220%, 0);
+  }
+}
+
+.animate-scroll-cue {
+  animation: scrollCuePulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Уважение к системной настройке prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
