@@ -183,12 +183,12 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Массивная журнальная типографика PARROVIBE во всю ширину */}
+        {/* Массивная журнальная типографика PARROVIBE во всю ширину без обрезки на любых экранах */}
         <div
           aria-hidden="true"
-          className="select-none overflow-hidden border-t border-subtle pt-6 md:pt-8"
+          className="@container select-none overflow-hidden border-t border-subtle pt-6 pb-2 md:pt-8"
         >
-          <p className="editorial-hero-word w-full text-center text-[clamp(2.9rem,12.6vw,12.5rem)] bg-gradient-to-b from-white/[0.18] via-plumage-botanical/[0.11] to-transparent bg-clip-text text-transparent">
+          <p className="editorial-hero-word w-full whitespace-nowrap text-center text-[11.2cqw] leading-[0.95] bg-gradient-to-b from-white/[0.18] via-plumage-botanical/[0.11] to-transparent bg-clip-text text-transparent">
             PARROVIBE
           </p>
         </div>
