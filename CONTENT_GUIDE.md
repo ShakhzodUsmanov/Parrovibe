@@ -16,7 +16,7 @@
 | `public/images/parrots/` | Портреты, галереи и живые видео попугаев в продаже | Фото: **4:5** (`1200×1500 px`) или **1:1** (`1200×1200 px`), JPG/WebP до `350 КБ`. Видео: **MP4 (H.264)**, 15–25 сек, до `8–10 МБ` |
 | `public/images/services/` | Фотографии процедур купания, груминга и вольеров отеля-передержки | **4:5** (`1200×1500 px`) или **16:9** (`1600×900 px`), JPG/WebP до `400 КБ` |
 | `public/images/feed/` | Предметные фото упаковок и текстуры фирменного корма ParroVibe | **4:5** (`1200×1500 px`), JPG/WebP до `350 КБ` |
-| `public/images/guides/` | Обложки и иллюстрации для Энциклопедии ухода (Жако, Ара, Какаду, Каики — включая подпапки `jaco/`, `ara/` и `caique/`) | **16:9** (`1920×1080 px`), JPG/WebP до `800 КБ` |
+| `public/images/guides/` | Обложки и иллюстрации для Энциклопедии ухода (Жако, Ара, Какаду, Каики — включая подпапки `jaco/`, `ara/`, `cockatoo/` и `caique/`) | **16:9** (`1920×1080 px`), JPG/WebP до `800 КБ` |
 | `public/images/brand/` | Финальный логотип бренда и OpenGraph-обложка для ссылок в Telegram | Логотип: **SVG** (вектор). OG-обложка: `1200×630 px` JPG/PNG |
 
 > **Совет по скорости сайта**: называйте файлы латиницей в нижнем регистре через дефис без пробелов (например: `jaco-richi-1.jpg`, `ara-rio-2.webp`). Пока реальный файл еще не положен в папку, компонент `<MediaFrame />` автоматически покажет аккуратный фирменный плейсхолдер в стиле **Dark Jungle** с подсказкой нужного размера.
@@ -64,7 +64,7 @@
 
 ## 4. Как наполнять Энциклопедию ухода (`/guide` и `/guide/[species]`)
 
-Откройте файл `src/data/species-guide.ts` (массив `SPECIES_GUIDES`). Для каждого вида (**Жако** `jaco`, **Ара** `ara`, **Какаду** `cockatoo`, **Каик** `caique`) доступна готовая структура, а подробные страницы отдельных видов/линий и фотогалереи лежат в `src/data/jaco-varieties.ts` (`/guide/jaco/[variety]`), `src/data/macaw-varieties.ts` (`/guide/ara/[variety]`) и `src/data/caique-varieties.ts` (`/guide/caique/[variety]`):
+Откройте файл `src/data/species-guide.ts` (массив `SPECIES_GUIDES`). Для каждого вида (**Жако** `jaco`, **Ара** `ara`, **Какаду** `cockatoo`, **Каик** `caique`) доступна готовая структура, а подробные страницы отдельных видов, подвидов и линий лежат в `src/data/jaco-varieties.ts` (`/guide/jaco/[variety]`), `src/data/macaw-varieties.ts` (`/guide/ara/[variety]`), `src/data/cockatoo-varieties.ts` (`/guide/cockatoo/[variety]`) и `src/data/caique-varieties.ts` (`/guide/caique/[variety]`):
 
 - `lifespan`, `wingspan`, `weight` — базовые физические показатели.
 - `noiseLevel`, `talkingAbility`, `careDifficulty` — шкала от `1` до `5`.

@@ -12,6 +12,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { CaiqueAtlasSection } from "@/components/guide/CaiqueAtlasSection";
 import { CinematicSpeciesHeader } from "@/components/guide/CinematicSpeciesHeader";
+import { CockatooAtlasSection } from "@/components/guide/CockatooAtlasSection";
 import { getGuideAccentPalette } from "@/components/guide/guide-theme";
 import { JacoAtlasSection } from "@/components/guide/JacoAtlasSection";
 import { MacawAtlasSection } from "@/components/guide/MacawAtlasSection";
@@ -29,6 +30,10 @@ import {
   CAIQUE_FAMILY_HERO_MEDIA,
   CAIQUE_VARIETIES,
 } from "@/data/caique-varieties";
+import {
+  COCKATOO_FAMILY_HERO_MEDIA,
+  COCKATOO_GROUPS,
+} from "@/data/cockatoo-varieties";
 import { buildFeedOrderLink, HOUSE_FEED_PRODUCTS } from "@/data/feed";
 import {
   JACO_FAMILY_HERO_MEDIA,
@@ -126,9 +131,14 @@ export default async function SpeciesGuideDetailPage({
     locale: typedLocale,
     namespace: "jacoAtlas",
   });
+  const tCockatoo = await getTranslations({
+    locale: typedLocale,
+    namespace: "cockatooAtlas",
+  });
 
   const isJacoFamily = guide.slug === "jaco";
   const isAraFamily = guide.slug === "ara";
+  const isCockatooFamily = guide.slug === "cockatoo";
   const isCaiqueFamily = guide.slug === "caique";
   const palette = getGuideAccentPalette(guide.themeAccent);
 
@@ -141,6 +151,9 @@ export default async function SpeciesGuideDetailPage({
       : []),
     ...(isAraFamily
       ? [{ id: "macaw-atlas", label: tAtlas("exploreAtlasBtn") }]
+      : []),
+    ...(isCockatooFamily
+      ? [{ id: "cockatoo-atlas", label: tCockatoo("exploreAtlasBtn") }]
       : []),
     ...(isCaiqueFamily
       ? [{ id: "caique-atlas", label: tCaique("exploreAtlasBtn") }]
@@ -213,33 +226,41 @@ export default async function SpeciesGuideDetailPage({
     ? tJaco("overviewDisplayWord")
     : isAraFamily
       ? tAtlas("overviewDisplayWord")
-      : isCaiqueFamily
-        ? tCaique("overviewDisplayWord")
-        : guide.slug.toUpperCase();
+      : isCockatooFamily
+        ? tCockatoo("overviewDisplayWord")
+        : isCaiqueFamily
+          ? tCaique("overviewDisplayWord")
+          : guide.slug.toUpperCase();
 
   const headerHeadline = isJacoFamily
     ? tJaco("overviewHeroHeadline")
     : isAraFamily
       ? tAtlas("overviewHeroHeadline")
-      : isCaiqueFamily
-        ? tCaique("overviewHeroHeadline")
-        : guide.name[typedLocale].toUpperCase();
+      : isCockatooFamily
+        ? tCockatoo("overviewHeroHeadline")
+        : isCaiqueFamily
+          ? tCaique("overviewHeroHeadline")
+          : guide.name[typedLocale].toUpperCase();
 
   const headerQuote = isJacoFamily
     ? tJaco("overviewHeroQuote")
     : isAraFamily
       ? tAtlas("overviewHeroQuote")
-      : isCaiqueFamily
-        ? tCaique("overviewHeroQuote")
-        : guide.tagline[typedLocale];
+      : isCockatooFamily
+        ? tCockatoo("overviewHeroQuote")
+        : isCaiqueFamily
+          ? tCaique("overviewHeroQuote")
+          : guide.tagline[typedLocale];
 
   const headerMedia = isJacoFamily
     ? JACO_FAMILY_HERO_MEDIA
     : isAraFamily
       ? MACAW_FAMILY_HERO_MEDIA
-      : isCaiqueFamily
-        ? CAIQUE_FAMILY_HERO_MEDIA
-        : guide.heroImage;
+      : isCockatooFamily
+        ? COCKATOO_FAMILY_HERO_MEDIA
+        : isCaiqueFamily
+          ? CAIQUE_FAMILY_HERO_MEDIA
+          : guide.heroImage;
 
   return (
     <main className="relative overflow-x-clip pb-24">
@@ -300,6 +321,19 @@ export default async function SpeciesGuideDetailPage({
                 </Link>
               ))}
             </div>
+          ) : isCockatooFamily ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {COCKATOO_GROUPS.map((group) => (
+                <a
+                  key={group.id}
+                  href="#cockatoo-atlas"
+                  className="glass-deep inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs text-ink-primary transition-colors hover:border-plumage-botanical/60 hover:text-plumage-botanical"
+                >
+                  <span className="h-2 w-2 rounded-full bg-plumage-botanical" />
+                  <span>{group.shortTabLabel[typedLocale]}</span>
+                </a>
+              ))}
+            </div>
           ) : isCaiqueFamily ? (
             <div className="flex flex-wrap items-center gap-2">
               {CAIQUE_VARIETIES.map((v) => (
@@ -333,18 +367,22 @@ export default async function SpeciesGuideDetailPage({
             ? "jaco-atlas"
             : isAraFamily
               ? "macaw-atlas"
-              : isCaiqueFamily
-                ? "caique-atlas"
-                : "overview"
+              : isCockatooFamily
+                ? "cockatoo-atlas"
+                : isCaiqueFamily
+                  ? "caique-atlas"
+                  : "overview"
         }
         scrollLabel={
           isJacoFamily
             ? tJaco("exploreAtlasBtn")
             : isAraFamily
               ? tAtlas("exploreAtlasBtn")
-              : isCaiqueFamily
-                ? tCaique("exploreAtlasBtn")
-                : tAtlas("scrollDossier")
+              : isCockatooFamily
+                ? tCockatoo("exploreAtlasBtn")
+                : isCaiqueFamily
+                  ? tCaique("exploreAtlasBtn")
+                  : tAtlas("scrollDossier")
         }
         stats={[
           {
@@ -363,15 +401,18 @@ export default async function SpeciesGuideDetailPage({
       />
 
       <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 xl:px-14">
-        {/* АТЛАС ВИДОВ ЖАКО, АРА ИЛИ КАИКОВ (рендерится перед общими правилами ухода) */}
+        {/* АТЛАС ВИДОВ ЖАКО, АРА, КАКАДУ ИЛИ КАИКОВ (рендерится перед общими правилами ухода) */}
         {isJacoFamily ? <JacoAtlasSection /> : null}
         {isAraFamily ? <MacawAtlasSection /> : null}
+        {isCockatooFamily ? <CockatooAtlasSection /> : null}
         {isCaiqueFamily ? <CaiqueAtlasSection /> : null}
 
         {/* Мобильная sticky-навигация по главам */}
         <div
           className={
-            isJacoFamily || isAraFamily || isCaiqueFamily ? "pt-10" : undefined
+            isJacoFamily || isAraFamily || isCockatooFamily || isCaiqueFamily
+              ? "pt-10"
+              : undefined
           }
         >
           <SpeciesAnchorNav

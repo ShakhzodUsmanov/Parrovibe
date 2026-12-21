@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { CAIQUE_VARIETIES } from "@/data/caique-varieties";
+import { COCKATOO_VARIETIES } from "@/data/cockatoo-varieties";
 import { JACO_VARIETIES } from "@/data/jaco-varieties";
 import { MACAW_VARIETIES } from "@/data/macaw-varieties";
 import { PARROT_LISTINGS } from "@/data/parrots";
@@ -52,6 +53,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
   }));
 
+  const cockatooVarietyRoutes = COCKATOO_VARIETIES.map((variety) => ({
+    path: `/guide/cockatoo/${variety.slug}`,
+    priority: 0.84,
+    changeFrequency: "monthly" as const,
+  }));
+
   const caiqueVarietyRoutes = CAIQUE_VARIETIES.map((variety) => ({
     path: `/guide/caique/${variety.slug}`,
     priority: 0.84,
@@ -64,6 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...guideRoutes,
     ...jacoVarietyRoutes,
     ...macawVarietyRoutes,
+    ...cockatooVarietyRoutes,
     ...caiqueVarietyRoutes,
   ];
 

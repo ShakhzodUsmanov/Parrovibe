@@ -17,6 +17,7 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { RevealText } from "@/components/ui/RevealText";
 import { CAIQUE_VARIETIES } from "@/data/caique-varieties";
+import { COCKATOO_VARIETIES } from "@/data/cockatoo-varieties";
 import { JACO_VARIETIES } from "@/data/jaco-varieties";
 import { MACAW_VARIETIES } from "@/data/macaw-varieties";
 import { PARROT_LISTINGS } from "@/data/parrots";
@@ -61,6 +62,7 @@ export function GuideHubClient() {
   const tHub = useTranslations("guideHub");
   const tAtlas = useTranslations("macawAtlas");
   const tCaique = useTranslations("caiqueAtlas");
+  const tCockatoo = useTranslations("cockatooAtlas");
   const tJaco = useTranslations("jacoAtlas");
   const tMetrics = useTranslations("metrics");
   const prefersReducedMotion = useReducedMotion();
@@ -252,6 +254,50 @@ export function GuideHubClient() {
                               <span>{v.shortName[locale]}</span>
                             </Link>
                           ))}
+                        </div>
+                      </div>
+                    ) : null}
+
+                    {/* Прямые теги ключевых видов семейства Какаду (5 групп, 15 видов) прямо в карточке хаба /guide */}
+                    {guide.slug === "cockatoo" ? (
+                      <div className="mt-4 space-y-2 rounded-2xl border border-plumage-botanical/25 bg-plumage-botanical/[0.05] p-3">
+                        <span className="block font-mono text-[10px] uppercase tracking-wider text-plumage-botanical">
+                          {tCockatoo("hubSubspeciesBadge")}
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {COCKATOO_VARIETIES.filter((v) =>
+                            [
+                              "greater-sulphur-crested",
+                              "umbrella",
+                              "moluccan",
+                              "major-mitchell",
+                              "goffins",
+                              "galah",
+                              "gang-gang",
+                              "cockatiel",
+                              "palm-cockatoo",
+                            ].includes(v.slug)
+                          ).map((v) => (
+                            <Link
+                              key={v.id}
+                              href={`/guide/cockatoo/${v.slug}`}
+                              className="inline-flex items-center gap-1 rounded-full border border-subtle bg-jungle-canvas/80 px-2.5 py-0.5 font-mono text-[10px] text-ink-primary transition-colors hover:border-plumage-botanical/60 hover:text-plumage-botanical"
+                            >
+                              <span
+                                className="h-1.5 w-1.5 rounded-full"
+                                style={{
+                                  backgroundColor: v.chromaticColors[0],
+                                }}
+                              />
+                              <span>{v.shortName[locale]}</span>
+                            </Link>
+                          ))}
+                          <Link
+                            href="/guide/cockatoo#cockatoo-atlas"
+                            className="inline-flex items-center rounded-full border border-plumage-botanical/35 bg-plumage-botanical/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-plumage-botanical transition-colors hover:bg-plumage-botanical/20"
+                          >
+                            {tCockatoo("moreVarietiesBadge", { count: 6 })}
+                          </Link>
                         </div>
                       </div>
                     ) : null}
