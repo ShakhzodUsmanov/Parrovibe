@@ -48,10 +48,12 @@
     "ara": "Ara",
     "cockatoo": "Kakadu",
     "caique": "Kaik",
+    "lori": "Lori",
     "jacoFull": "Afrika kulrang Jakosi",
     "araFull": "Janubiy Amerika Arasi",
     "cockatooFull": "Avstraliya Kakadusi",
-    "caiqueFull": "Janubiy Amerika Kaiki (Pionites)"
+    "caiqueFull": "Janubiy Amerika Kaiki (Pionites)",
+    "loriFull": "Gibrid Lori / Loriket"
   },
   "status": {
     "available": "Sotuvda mavjud",
@@ -63,7 +65,8 @@
   "gender": {
     "male": "Nar (DNK)",
     "female": "Moda (DNK)",
-    "dna_pending": "DNK tahlili jarayonda"
+    "dna_pending": "DNK tahlili jarayonda",
+    "upon_request": "Telegramda aniqlashtiring"
   },
   "metrics": {
     "age": "Yoshi",
@@ -229,7 +232,7 @@
     "openPriceNote": "Pitomnikning ochiq narxi (hujjatlar va boshlang‘ich ozuqa to‘plami bilan)",
     "specsTitle": "Qush pasporti va xususiyatlari",
     "specAge": "Yoshi",
-    "specGender": "Jinsi (DNK)",
+    "specGender": "Jinsi",
     "specRingDocs": "Uzuk va hujjatlar",
     "specTameStatus": "Qo‘lga o‘rgatilganligi",
     "specTameYes": "Qo‘lda boqilgan (qo‘lga erkin chiqadi, ijtimoiylashgan)",

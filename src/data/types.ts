@@ -40,8 +40,9 @@ export type CurrencyCode = "UZS" | "USD";
  * - `ara` — Ара (Сине-желтый, Зеленокрылый, Скарлет и гибриды)
  * - `cockatoo` — Какаду (Желтохохлый, Молуккский и др.)
  * - `caique` — Каик (Черноголовый и Белобрюхий / Рыжеголовый каик)
+ * - `lori` — Лори и Лорикеты (Радужные и гибридные лори)
  */
-export type ParrotSpeciesId = "jaco" | "ara" | "cockatoo" | "caique";
+export type ParrotSpeciesId = "jaco" | "ara" | "cockatoo" | "caique" | "lori";
 
 /**
  * Описание медиа-файла с подсказкой формата для системы плейсхолдеров `<MediaFrame />`.

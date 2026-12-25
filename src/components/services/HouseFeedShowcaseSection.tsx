@@ -12,6 +12,7 @@ import { TelegramIcon } from "@/components/icons/SocialIcons";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { RevealText } from "@/components/ui/RevealText";
 import { buildFeedOrderLink, HOUSE_FEED_PRODUCTS } from "@/data/feed";
+import { hasSpeciesGuide } from "@/data/species-guide";
 import type { AppLocale } from "@/data/types";
 import { Link } from "@/i18n/navigation";
 import { formatPrice } from "@/lib/utils";
@@ -170,7 +171,7 @@ export function HouseFeedShowcaseSection() {
                       {product.targetSpecies.map((sp) => (
                         <Link
                           key={sp}
-                          href={`/guide/${sp}`}
+                          href={hasSpeciesGuide(sp) ? `/guide/${sp}` : "/guide"}
                           className="rounded-full border border-plumage-turquoise/35 bg-plumage-turquoise/10 px-3 py-0.5 font-mono text-[11px] font-medium text-plumage-turquoise transition-colors hover:bg-plumage-turquoise hover:text-[#06110D]"
                         >
                           {tSpecies(sp)}

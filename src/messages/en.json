@@ -48,10 +48,12 @@
     "ara": "Macaw",
     "cockatoo": "Cockatoo",
     "caique": "Caique",
+    "lori": "Lory",
     "jacoFull": "Congo African Grey (Jaco)",
     "araFull": "South American Macaw (Ara)",
     "cockatooFull": "Australian Cockatoo",
-    "caiqueFull": "Amazonian Caique (Pionites)"
+    "caiqueFull": "Amazonian Caique (Pionites)",
+    "loriFull": "Hybrid Rainbow Lory (Trichoglossus)"
   },
   "status": {
     "available": "Available",
@@ -63,7 +65,8 @@
   "gender": {
     "male": "Male (DNA)",
     "female": "Female (DNA)",
-    "dna_pending": "DNA Pending"
+    "dna_pending": "DNA Pending",
+    "upon_request": "Inquire on Telegram"
   },
   "metrics": {
     "age": "Age",
@@ -229,7 +232,7 @@
     "openPriceNote": "Transparent sanctuary price (includes documentation & starter house feed)",
     "specsTitle": "Avian Passport & Characteristics",
     "specAge": "Age",
-    "specGender": "Sex (DNA)",
+    "specGender": "Sex",
     "specRingDocs": "Ring & Documentation",
     "specTameStatus": "Tameness Status",
     "specTameYes": "Hand-reared (steps onto hand confidently, socialized)",

@@ -8,7 +8,11 @@ interface LocalizedPageSeoOptions {
   pathname: string;
   title: string;
   description: string;
+  /** Опциональная обложка страницы для превью в Telegram / WhatsApp / соцсетях */
+  ogImage?: string;
 }
+
+const DEFAULT_OG_IMAGE = "/images/brand/og-cover.jpg";
 
 const OG_LOCALE_MAP: Record<AppLocale, string> = {
   ru: "ru_UZ",
@@ -25,10 +29,12 @@ export function buildLocalizedPageMetadata({
   pathname,
   title,
   description,
+  ogImage,
 }: LocalizedPageSeoOptions): Metadata {
   const cleanPath = pathname === "/" ? "" : pathname;
   const localizedPath = `/${locale}${cleanPath}`;
   const fullUrl = `${SITE_CONFIG.brand.siteUrl}${localizedPath}`;
+  const resolvedImage = ogImage && ogImage.trim().length > 0 ? ogImage : DEFAULT_OG_IMAGE;
 
   return {
     metadataBase: new URL(SITE_CONFIG.brand.siteUrl),
@@ -50,11 +56,20 @@ export function buildLocalizedPageMetadata({
       description,
       url: fullUrl,
       locale: OG_LOCALE_MAP[locale],
+      images: [
+        {
+          url: resolvedImage,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [resolvedImage],
     },
   };
 }

@@ -1650,3 +1650,10 @@ export function getSpeciesGuideBySlug(
 ): SpeciesGuide | undefined {
   return SPECIES_GUIDES.find((guide) => guide.slug === speciesSlug);
 }
+
+/**
+ * Проверяет, опубликован ли подробный раздел в Энциклопедии для указанного вида.
+ */
+export function hasSpeciesGuide(speciesSlug: string): boolean {
+  return SPECIES_GUIDES.some((guide) => guide.slug === speciesSlug);
+}

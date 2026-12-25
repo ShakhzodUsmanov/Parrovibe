@@ -1,34 +1,35 @@
 import { JetBrains_Mono, Manrope, Unbounded } from "next/font/google";
 
 /**
- * Display-шрифт для массивных журнальных заголовков, фонового слова PARROVIBE и акцентов.
+ * Display-шрифт (Variable WOFF2 — 1 компактный файл вместо 4 отдельных начертаний).
  * Полная поддержка кириллицы (RU) и расширенной латиницы (UZ / EN).
  */
 export const displayFont = Unbounded({
-  subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext"],
-  weight: ["500", "600", "700", "800"],
+  subsets: ["cyrillic", "latin", "latin-ext"],
   variable: "--font-display",
   display: "swap",
+  preload: true,
 });
 
 /**
- * Основной гротеск для чистого редакторского текста, карточек и описаний ухода.
+ * Основной гротеск (Variable WOFF2) для редакторского текста, карточек и описаний ухода.
  */
 export const sansFont = Manrope({
-  subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
+  subsets: ["cyrillic", "latin", "latin-ext"],
   variable: "--font-sans",
   display: "swap",
+  preload: true,
 });
 
 /**
- * Моноширинный шрифт для счетчиков секций (`01 / 05`), цен, колец питомника и характеристик.
+ * Моноширинный шрифт (Variable WOFF2) для счетчиков, цен и таксономии.
+ * `preload: false`, чтобы не конкурировать с фотографией первого экрана и основным заголовком за канал сети.
  */
 export const monoFont = JetBrains_Mono({
-  subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+  subsets: ["cyrillic", "latin"],
   variable: "--font-mono",
   display: "swap",
+  preload: false,
 });
 
 /**

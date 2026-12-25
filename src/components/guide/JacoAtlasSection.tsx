@@ -15,6 +15,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { RevealText } from "@/components/ui/RevealText";
+import { IMAGE_BLUR_MANIFEST } from "@/data/image-manifest.generated";
 import {
   JACO_GALLERY_ITEMS,
   JACO_VARIETIES,
@@ -504,8 +505,14 @@ export function JacoAtlasSection() {
                   src={activeSlide.image.src}
                   alt={activeSlide.image.alt[locale]}
                   fill
-                  quality={90}
+                  quality={82}
                   sizes="(max-width: 1024px) 100vw, 68vw"
+                  placeholder={
+                    IMAGE_BLUR_MANIFEST[activeSlide.image.src]
+                      ? "blur"
+                      : "empty"
+                  }
+                  blurDataURL={IMAGE_BLUR_MANIFEST[activeSlide.image.src]}
                   className="object-cover"
                 />
 

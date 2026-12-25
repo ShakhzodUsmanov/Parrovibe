@@ -1,7 +1,5 @@
 "use client";
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import {
   createContext,
@@ -14,10 +12,8 @@ import {
 } from "react";
 import { usePathname } from "@/i18n/navigation";
 
-gsap.registerPlugin(ScrollTrigger);
-
 interface SmoothScrollContextValue {
-  /** Активный инстанс Lenis (равен `null` на сервере или при включенном `prefers-reduced-motion`) */
+  /** Активный инстанс Lenis (равен `null` на сервере, touch-экранах или при `prefers-reduced-motion`) */
   lenis: Lenis | null;
   /** Системный флаг уменьшения движения */
   prefersReducedMotion: boolean;
@@ -44,105 +40,84 @@ interface SmoothScrollProviderProps {
 }
 
 /**
- * Глобальный провайдер инерционного 2D-скролла Lenis,
- * синхронизированный с `gsap.ticker` и `ScrollTrigger` (60 FPS, без лагов).
- * Полностью уважает системную настройку `prefers-reduced-motion: reduce`.
+ * Облегченный провайдер инерционного скролла Lenis без тяжелой связки GSAP/ScrollTrigger:
+ * - Не грузит CPU постоянным внешним RAF-тикером в простое (`autoRaf: true` засыпает сам).
+ * - Активируется только на устройствах с точным указателем (`pointer: fine`) после первой отрисовки кадра,
+ *   оставляя мобильным экранам мгновенный нативный инерционный touch-скролл браузера.
+ * - Полностью уважает системную настройку `prefers-reduced-motion: reduce`.
  */
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] =
+    useState<boolean>(false);
   const lenisRef = useRef<Lenis | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reducedMotionQuery = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+    const finePointerQuery = window.matchMedia("(pointer: fine)");
+    let initRafId: number | null = null;
 
-    const setupScroll = () => {
-      const reduced = mediaQuery.matches;
-      setPrefersReducedMotion(reduced);
-
+    const destroyInstance = () => {
+      if (initRafId !== null) {
+        window.cancelAnimationFrame(initRafId);
+        initRafId = null;
+      }
       if (lenisRef.current) {
         lenisRef.current.destroy();
         lenisRef.current = null;
         setLenis(null);
       }
+    };
 
-      if (reduced) {
-        ScrollTrigger.refresh();
-        return undefined;
+    const setupScroll = () => {
+      const reduced = reducedMotionQuery.matches;
+      setPrefersReducedMotion(reduced);
+      destroyInstance();
+
+      // На мобильных/планшетах (touch) и при reduced-motion используем 100% нативный скролл без лишнего JS
+      if (reduced || !finePointerQuery.matches) {
+        return;
       }
 
-      const instance = new Lenis({
-        lerp: 0.095,
-        smoothWheel: true,
-        wheelMultiplier: 0.95,
-        autoRaf: false,
-        anchors: true,
-        autoToggle: true,
-        allowNestedScroll: true,
+      // Откладываем инициализацию Lenis на следующий кадр после первого рендера (улучшает FCP/LCP и TBT)
+      initRafId = window.requestAnimationFrame(() => {
+        const instance = new Lenis({
+          lerp: 0.1,
+          smoothWheel: true,
+          wheelMultiplier: 0.95,
+          autoRaf: true,
+          anchors: true,
+          autoToggle: true,
+          allowNestedScroll: true,
+        });
+
+        lenisRef.current = instance;
+        setLenis(instance);
       });
-
-      lenisRef.current = instance;
-      setLenis(instance);
-
-      const handleLenisScroll = () => {
-        ScrollTrigger.update();
-      };
-
-      const tickerCallback = (timeInSeconds: number) => {
-        instance.raf(timeInSeconds * 1000);
-      };
-
-      instance.on("scroll", handleLenisScroll);
-      gsap.ticker.add(tickerCallback);
-      gsap.ticker.lagSmoothing(0);
-
-      ScrollTrigger.refresh();
-
-      return () => {
-        gsap.ticker.remove(tickerCallback);
-        instance.off("scroll", handleLenisScroll);
-        instance.destroy();
-        if (lenisRef.current === instance) {
-          lenisRef.current = null;
-        }
-      };
     };
 
-    let cleanupInstance = setupScroll();
+    setupScroll();
 
-    const handlePreferenceChange = () => {
-      if (cleanupInstance) {
-        cleanupInstance();
-      }
-      cleanupInstance = setupScroll();
-    };
-
-    mediaQuery.addEventListener("change", handlePreferenceChange);
+    reducedMotionQuery.addEventListener("change", setupScroll);
+    finePointerQuery.addEventListener("change", setupScroll);
 
     return () => {
-      mediaQuery.removeEventListener("change", handlePreferenceChange);
-      if (cleanupInstance) {
-        cleanupInstance();
-      }
+      reducedMotionQuery.removeEventListener("change", setupScroll);
+      finePointerQuery.removeEventListener("change", setupScroll);
+      destroyInstance();
     };
   }, []);
 
-  // Сброс позиции скролла и обновление триггеров при переходе между страницами
+  // Мгновенный сброс позиции скролла при переходе между маршрутами
   useEffect(() => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true, force: true });
     } else if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     }
-
-    const refreshTimer = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 120);
-
-    return () => {
-      window.clearTimeout(refreshTimer);
-    };
   }, [pathname]);
 
   const contextValue = useMemo<SmoothScrollContextValue>(
@@ -151,7 +126,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       prefersReducedMotion,
       scrollToTop: () => {
         if (lenis) {
-          lenis.scrollTo(0, { duration: 1.15 });
+          lenis.scrollTo(0, { duration: 1.0 });
         } else if (typeof window !== "undefined") {
           window.scrollTo({
             top: 0,

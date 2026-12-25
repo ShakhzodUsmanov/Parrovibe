@@ -63,6 +63,7 @@ export async function generateMetadata({
     pathname: `/guide/caique/${item.slug}`,
     title: `${item.name[activeLocale]} (${item.latinName})`,
     description: item.heroQuote[activeLocale],
+    ogImage: item.heroImage.src,
   });
 }
 

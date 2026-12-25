@@ -1,18 +1,19 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { Camera } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { IMAGE_BLUR_MANIFEST } from "@/data/image-manifest.generated";
 import { cn } from "@/lib/utils";
 
 export type MediaAspectRatio = "4:5" | "1:1" | "16:9" | "3:4" | "hero";
 export type MediaAccent = "coral" | "botanical" | "turquoise";
 
 interface MediaFrameProps {
-  /** Путь к фото внутри `/public` (например, `/images/parrots/jaco-richi-1.jpg`) */
+  /** Путь к фото внутри `/public` (например, `/images/guides/ara-hero.jpg`) */
   src?: string;
-  /** Альтернативный текст изображения (уже переведенный на текущую локаль) */
+  /** Альтернативный текст изображения (на текущей локали) */
   alt: string;
   /** Пропорции контейнера */
   aspectRatio?: MediaAspectRatio;
@@ -22,8 +23,10 @@ interface MediaFrameProps {
   accent?: MediaAccent;
   /** Необязательный верхний бейдж поверх кадра */
   badge?: string;
-  /** Приоритетный кадр первого экрана (без задержки скролл-шторки) */
+  /** Приоритетный кадр первого экрана (`<Image preload />` без lazy-ожидания) */
   priority?: boolean;
+  /** Адаптивный `sizes` для Next.js Image Optimization (AVIF / WebP нужной ширины) */
+  sizes?: string;
   /** Принудительно показывать дизайн-плейсхолдер (режим демо) */
   forcePlaceholder?: boolean;
   /** Скрыть техническую подпись пути файла на компактных миниатюрах */
@@ -67,12 +70,11 @@ const ACCENT_PALETTES: Record<
 };
 
 /**
- * Умный медиа-контейнер `<MediaFrame />`:
- * 1. Раскрывается кинематографичной 2D `clip-path` шторкой при скролле.
- * 2. Выполняет плавный GPU-зум при наведении курсора.
- * 3. Если реальный файл в `/public/images/...` еще не загружен, отображает художественный
- *    Dark Jungle SVG-плейсхолдер с точным форматом и путем файла для владельца сайта.
- *    Как только владелец кладет фото по указанному пути — оно автоматически проявляется без правок кода.
+ * Высокопроизводительный медиа-контейнер `<MediaFrame />`:
+ * 1. Для реальных изображений из `/public/images/...` мгновенно рендерит Next.js `<Image>` (AVIF/WebP)
+ *    с встроенным микро-превью `placeholder="blur"` прямо в SSR HTML — без ожидания JS-гидрации и без скачков `opacity-0`.
+ * 2. Для еще не загруженных владельцем слотов показывает фирменный Dark Jungle SVG-плейсхолдер
+ *    без отправки лишних 404-запросов по сети.
  */
 export function MediaFrame({
   src,
@@ -82,6 +84,7 @@ export function MediaFrame({
   accent = "botanical",
   badge,
   priority = false,
+  sizes,
   forcePlaceholder = false,
   compactPlaceholder = false,
   children,
@@ -89,73 +92,56 @@ export function MediaFrame({
   imageClassName,
 }: MediaFrameProps) {
   const t = useTranslations("placeholders");
-  const prefersReducedMotion = useReducedMotion();
-  const imgRef = useRef<HTMLImageElement | null>(null);
-
-  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
-  const hasValidSrc = Boolean(src && src.trim().length > 0 && !forcePlaceholder);
-  const isLoaded = Boolean(hasValidSrc && src && loadedSrc === src);
-  const isFailed = Boolean(src && failedSrc === src);
+  const normalizedSrc = src?.trim() ?? "";
+  const blurDataURL = normalizedSrc
+    ? IMAGE_BLUR_MANIFEST[normalizedSrc]
+    : undefined;
+  const shouldRenderRealImage = Boolean(
+    normalizedSrc && blurDataURL && !forcePlaceholder && failedSrc !== normalizedSrc
+  );
 
-  // Обработка изображений, которые уже оказались в кеше браузера до гидрации React
-  useEffect(() => {
-    const imgElement = imgRef.current;
-    if (!imgElement || !src || forcePlaceholder) {
-      return;
-    }
-
-    if (imgElement.complete) {
-      if (imgElement.naturalWidth > 0) {
-        setLoadedSrc(src);
-      } else {
-        setFailedSrc(src);
-      }
-    }
-  }, [src, forcePlaceholder]);
+  const resolvedSizes =
+    sizes ??
+    (priority
+      ? "100vw"
+      : "(max-width: 640px) 92vw, (max-width: 1024px) 48vw, 420px");
 
   const palette = ACCENT_PALETTES[accent];
-  const disableClipReveal = Boolean(prefersReducedMotion || priority);
 
   return (
-    <motion.div
-      initial={
-        disableClipReveal
-          ? { opacity: 1 }
-          : {
-              opacity: 0.72,
-              clipPath: "inset(9% 3% 9% 3% round 1.5rem)",
-            }
-      }
-      whileInView={
-        disableClipReveal
-          ? { opacity: 1 }
-          : {
-              opacity: 1,
-              clipPath: "inset(0% 0% 0% 0% round 1.5rem)",
-            }
-      }
-      viewport={{ once: true, margin: "-6% 0px" }}
-      transition={{
-        duration: 0.85,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+    <div
       className={cn(
         "group relative isolate overflow-hidden rounded-3xl border border-subtle bg-jungle-card",
         ASPECT_CLASSES[aspectRatio],
         className
       )}
     >
-      {/* Художественный Dark Jungle Placeholder-слой (виден, пока реальный файл фото не загружен) */}
-      {!isLoaded ? (
+      {shouldRenderRealImage ? (
+        <Image
+          src={normalizedSrc}
+          alt={alt}
+          fill
+          preload={priority}
+          quality={priority ? 82 : 75}
+          sizes={resolvedSizes}
+          placeholder="blur"
+          blurDataURL={blurDataURL}
+          onError={() => setFailedSrc(normalizedSrc)}
+          className={cn(
+            "object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.035]",
+            imageClassName
+          )}
+        />
+      ) : (
+        /* Художественный Dark Jungle Placeholder-слой (виден только для еще не загруженных файлов) */
         <div
           className={cn(
-            "absolute inset-0 flex flex-col justify-between bg-gradient-to-br p-5 md:p-6 transition-transform duration-700 ease-editorial group-hover:scale-[1.03]",
+            "absolute inset-0 flex flex-col justify-between bg-gradient-to-br p-5 transition-transform duration-500 ease-editorial group-hover:scale-[1.025] md:p-6",
             palette.glow
           )}
         >
-          {/* Абстрактная 2D-композиция тропических листьев и контуров пера */}
           <svg
             viewBox="0 0 400 500"
             fill="none"
@@ -177,7 +163,6 @@ export function MediaFrame({
               fill={palette.secondaryHex}
               fillOpacity="0.09"
             />
-            {/* Силуэт листа монстеры и дуги оперения */}
             <path
               d="M52 442C72 318 158 214 298 152C264 270 194 374 52 442Z"
               stroke={palette.secondaryHex}
@@ -208,7 +193,6 @@ export function MediaFrame({
             />
           </svg>
 
-          {/* Видоискатель журнальной верстки по углам */}
           <span
             aria-hidden="true"
             className="pointer-events-none absolute left-4 top-4 h-3.5 w-3.5 border-l border-t border-strong"
@@ -226,7 +210,6 @@ export function MediaFrame({
             className="pointer-events-none absolute bottom-4 right-4 h-3.5 w-3.5 border-b border-r border-strong"
           />
 
-          {/* Верхний статус слота */}
           <div className="relative z-10 flex items-center justify-between gap-2">
             <span className="glass-deep inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-secondary">
               <Camera className={cn("h-3 w-3", palette.pillText)} />
@@ -234,9 +217,8 @@ export function MediaFrame({
             </span>
           </div>
 
-          {/* Подпись формата и целевого файла для владельца */}
           <div className="relative z-10 mt-auto space-y-2">
-            <p className="line-clamp-2 font-display text-xs md:text-sm font-semibold leading-snug text-ink-primary/90">
+            <p className="line-clamp-2 font-display text-xs font-semibold leading-snug text-ink-primary/90 md:text-sm">
               {alt}
             </p>
             {!compactPlaceholder ? (
@@ -247,45 +229,17 @@ export function MediaFrame({
                   </span>
                   <span className="text-ink-primary">{formatHint}</span>
                 </p>
-                {src ? (
+                {normalizedSrc ? (
                   <p className="mt-1 truncate font-mono text-[10px] text-plumage-botanical/90">
-                    /public{src}
+                    /public{normalizedSrc}
                   </p>
                 ) : null}
               </div>
             ) : null}
           </div>
         </div>
-      ) : null}
+      )}
 
-      {/* Реальное фото (проявляется автоматически, когда файл загружен в /public/images/...) */}
-      {hasValidSrc && !isFailed ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          ref={imgRef}
-          src={src}
-          alt={alt}
-          loading={priority ? "eager" : "lazy"}
-          decoding="async"
-          onLoad={() => {
-            if (src) {
-              setLoadedSrc(src);
-            }
-          }}
-          onError={() => {
-            if (src) {
-              setFailedSrc(src);
-            }
-          }}
-          className={cn(
-            "absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-editorial group-hover:scale-[1.045]",
-            isLoaded ? "opacity-100" : "opacity-0 pointer-events-none",
-            imageClassName
-          )}
-        />
-      ) : null}
-
-      {/* Опциональный верхний правый бейдж */}
       {badge ? (
         <div className="pointer-events-none absolute right-4 top-4 z-20">
           <span className="glass-deep inline-flex items-center rounded-full px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-ink-primary">
@@ -294,8 +248,9 @@ export function MediaFrame({
         </div>
       ) : null}
 
-      {/* Пользовательский оверлей поверх кадра */}
-      {children ? <div className="relative z-20 h-full w-full">{children}</div> : null}
-    </motion.div>
+      {children ? (
+        <div className="relative z-20 h-full w-full">{children}</div>
+      ) : null}
+    </div>
   );
 }

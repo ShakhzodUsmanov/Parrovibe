@@ -191,6 +191,7 @@ export function EncyclopediaTeaserSection() {
                       src={guide.heroImage.src}
                       alt={guide.heroImage.alt[locale]}
                       aspectRatio="16:9"
+                      sizes="(max-width: 768px) 92vw, (max-width: 1280px) 46vw, 560px"
                       formatHint={guide.heroImage.formatHint}
                       accent={theme.mediaAccent}
                       compactPlaceholder

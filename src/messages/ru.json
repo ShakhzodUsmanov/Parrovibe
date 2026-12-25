@@ -48,10 +48,12 @@
     "ara": "Ара",
     "cockatoo": "Какаду",
     "caique": "Каик",
+    "lori": "Лори",
     "jacoFull": "Африканский серый Жако",
     "araFull": "Южноамериканский Ара",
     "cockatooFull": "Австралийский Какаду",
-    "caiqueFull": "Южноамериканский Каик (Pionites)"
+    "caiqueFull": "Южноамериканский Каик (Pionites)",
+    "loriFull": "Гибридный Лори / Лорикет"
   },
   "status": {
     "available": "В наличии",
@@ -63,7 +65,8 @@
   "gender": {
     "male": "Самец (ДНК)",
     "female": "Самка (ДНК)",
-    "dna_pending": "ДНК-тест в процессе"
+    "dna_pending": "ДНК-тест в процессе",
+    "upon_request": "Уточняйте в Telegram"
   },
   "metrics": {
     "age": "Возраст",
@@ -130,7 +133,7 @@
       "caiqueTitle": "Черноголовый и белобрюхий каики",
       "caiqueAction": "Открыть гид и фотогалерею каиков",
       "stripParrotsLabel": "Витрина питомника",
-      "stripParrotsValue": "{count} птенца в продаже",
+      "stripParrotsValue": "{count} вида в продаже",
       "stripStudioLabel": "Спа-груминг и отель",
       "stripStudioValue": "Уход без наркоза",
       "stripFeedLabel": "Собственный корм",
@@ -229,7 +232,7 @@
     "openPriceNote": "Открытая стоимость питомника (включая документы и стартовый корм)",
     "specsTitle": "Паспорт и характеристики птицы",
     "specAge": "Возраст",
-    "specGender": "Пол (ДНК)",
+    "specGender": "Пол",
     "specRingDocs": "Кольцо и документы",
     "specTameStatus": "Ручной статус",
     "specTameYes": "Ручной выкормыш (идет на руку, социализирован)",

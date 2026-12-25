@@ -25,6 +25,7 @@ import {
   PARROT_LISTINGS,
 } from "@/data/parrots";
 import { SITE_CONFIG } from "@/data/site.config";
+import { hasSpeciesGuide } from "@/data/species-guide";
 import type { AppLocale } from "@/data/types";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -110,6 +111,7 @@ export default async function ParrotDetailPage({
 
   const telegramInquiryHref = buildParrotInquiryLink(parrot, typedLocale);
   const isAvailable = parrot.status === "available";
+  const speciesHasGuide = hasSpeciesGuide(parrot.species);
   const otherParrots = PARROT_LISTINGS.filter(
     (item) => item.slug !== parrot.slug
   );
@@ -203,7 +205,7 @@ export default async function ParrotDetailPage({
             {/* Кликабельный вид попугая -> ведет на соответствующую статью /guide/[species] */}
             <div className="flex flex-wrap items-center justify-between gap-2.5">
               <Link
-                href={`/guide/${parrot.species}`}
+                href={speciesHasGuide ? `/guide/${parrot.species}` : "/guide"}
                 className="group inline-flex items-center gap-2 rounded-full border border-plumage-turquoise/35 bg-plumage-turquoise/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-plumage-turquoise transition-colors hover:bg-plumage-turquoise hover:text-[#06110D]"
               >
                 <BookOpen className="h-3.5 w-3.5" />
@@ -244,13 +246,15 @@ export default async function ParrotDetailPage({
               <p className="mt-1.5 font-mono text-xs text-ink-muted">
                 {parrot.subspeciesTitle[typedLocale]}
               </p>
-              <Link
-                href={`/guide/${parrot.species}`}
-                className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-plumage-botanical underline-offset-4 hover:underline"
-              >
-                <span>{tDetail("speciesGuideLink")}</span>
-                <ArrowUpRight className="h-3 w-3" />
-              </Link>
+              {speciesHasGuide ? (
+                <Link
+                  href={`/guide/${parrot.species}`}
+                  className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-plumage-botanical underline-offset-4 hover:underline"
+                >
+                  <span>{tDetail("speciesGuideLink")}</span>
+                  <ArrowUpRight className="h-3 w-3" />
+                </Link>
+              ) : null}
             </div>
 
             {/* Всегда заметная крупная цена */}

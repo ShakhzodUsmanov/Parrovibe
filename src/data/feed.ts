@@ -69,11 +69,11 @@ export const HOUSE_FEED_PRODUCTS: ParrotFeedProduct[] = [
     },
     weightGrams: 1000,
     weightLabel: {
-      ru: "1 000 г (крафт-пакет с zip-замком)",
-      uz: "1 000 g (zip-qulfli kraft qadoq)",
-      en: "1,000 g (resealable barrier pouch)",
+      ru: "1 кг / 1 000 г (крафт-пакет с zip-замком)",
+      uz: "1 kg / 1 000 g (zip-qulfli kraft qadoq)",
+      en: "1 kg / 1,000 g (resealable barrier pouch)",
     },
-    price: 95000,
+    price: 75000,
     currency: "UZS",
     targetSpecies: ["jaco", "ara", "cockatoo", "caique"],
     ingredients: [
@@ -143,9 +143,9 @@ export const HOUSE_FEED_PRODUCTS: ParrotFeedProduct[] = [
       formatHint: "4:5 предметное фото упаковки и россыпи зерна сверху на темном камне/листе (1200×1500 px)",
     },
     telegramMessage: {
-      ru: "Здравствуйте, ParroVibe! Хочу заказать ваш фирменный корм «ParroVibe Daily Balance» (1 000 г — 95 000 сум).",
-      uz: "Assalomu alaykum, ParroVibe! «ParroVibe Daily Balance» (1 000 g — 95 000 so‘m) mualliflik ozuqasiga buyurtma bermoqchiman.",
-      en: "Hello ParroVibe! I would like to order 'ParroVibe Daily Balance' house feed (1,000 g — 95,000 UZS).",
+      ru: "Здравствуйте, ParroVibe! Хочу заказать ваш фирменный корм «ParroVibe Daily Balance» (1 кг — 75 000 сум).",
+      uz: "Assalomu alaykum, ParroVibe! «ParroVibe Daily Balance» (1 kg — 75 000 so‘m) mualliflik ozuqasiga buyurtma bermoqchiman.",
+      en: "Hello ParroVibe! I would like to order 'ParroVibe Daily Balance' house feed (1 kg — 75,000 UZS).",
     },
   },
   {
@@ -171,13 +171,13 @@ export const HOUSE_FEED_PRODUCTS: ParrotFeedProduct[] = [
       uz: "Qo‘lga o‘rgatish va ratsionni boyitish uchun eng foydali aralashma. Tarkibida shakarli sukatlar va konservantlar yo‘q: faqat 45 °C haroratda quritilgan mevalar, saralangan yong‘oqlar va beta-karotinga boy quritilgan chili qalampiri.",
       en: "Designed for training rewards, foraging toys, and high-energy Macaw diets. Zero candied sugar or sulfur preservatives—just 45 °C dehydrated fruits, shell-on nuts that exercise powerful beaks, and beta-carotene-rich whole chili pods.",
     },
-    weightGrams: 750,
+    weightGrams: 1000,
     weightLabel: {
-      ru: "750 г (крафт-тубус / zip-пакет)",
-      uz: "750 g (zip-qulfli kraft qadoq)",
-      en: "750 g (resealable craft pouch)",
+      ru: "1 кг / 1 000 г (крафт-тубус / zip-пакет)",
+      uz: "1 kg / 1 000 g (zip-qulfli kraft qadoq)",
+      en: "1 kg / 1,000 g (resealable craft pouch)",
     },
-    price: 145000,
+    price: 75000,
     currency: "UZS",
     targetSpecies: ["ara", "jaco", "cockatoo", "caique"],
     ingredients: [
@@ -239,9 +239,9 @@ export const HOUSE_FEED_PRODUCTS: ParrotFeedProduct[] = [
       formatHint: "4:5 фактурное макро-фото орехов, кокоса, сушеных фруктов и стручка чили (1200×1500 px)",
     },
     telegramMessage: {
-      ru: "Здравствуйте, ParroVibe! Хочу заказать «ParroVibe Rainforest Nut & Fruit» (750 г — 145 000 сум).",
-      uz: "Assalomu alaykum, ParroVibe! «ParroVibe Rainforest Nut & Fruit» (750 g — 145 000 so‘m) aralashmasiga buyurtma bermoqchiman.",
-      en: "Hello ParroVibe! I would like to order 'ParroVibe Rainforest Nut & Fruit' (750 g — 145,000 UZS).",
+      ru: "Здравствуйте, ParroVibe! Хочу заказать «ParroVibe Rainforest Nut & Fruit» (1 кг — 75 000 сум).",
+      uz: "Assalomu alaykum, ParroVibe! «ParroVibe Rainforest Nut & Fruit» (1 kg — 75 000 so‘m) aralashmasiga buyurtma bermoqchiman.",
+      en: "Hello ParroVibe! I would like to order 'ParroVibe Rainforest Nut & Fruit' (1 kg — 75,000 UZS).",
     },
   },
   {
@@ -269,11 +269,11 @@ export const HOUSE_FEED_PRODUCTS: ParrotFeedProduct[] = [
     },
     weightGrams: 1000,
     weightLabel: {
-      ru: "1 000 г (крафт-пакет с инструкцией проращивания)",
-      uz: "1 000 g (undirish yo‘riqnomasi bilan kraft qadoq)",
-      en: "1,000 g (includes step-by-step sprouting card)",
+      ru: "1 кг / 1 000 г (крафт-пакет с инструкцией проращивания)",
+      uz: "1 kg / 1 000 g (undirish yo‘riqnomasi bilan kraft qadoq)",
+      en: "1 kg / 1,000 g (includes step-by-step sprouting card)",
     },
-    price: 85000,
+    price: 75000,
     currency: "UZS",
     targetSpecies: ["jaco", "cockatoo", "ara", "caique"],
     ingredients: [
@@ -335,9 +335,9 @@ export const HOUSE_FEED_PRODUCTS: ParrotFeedProduct[] = [
       formatHint: "4:5 макро-фото свежих зеленых проростков и зерен в керамической чаше (1200×1500 px)",
     },
     telegramMessage: {
-      ru: "Здравствуйте, ParroVibe! Хочу заказать смесь для проращивания «ParroVibe Sprout Vitality» (1 000 г — 85 000 сум).",
-      uz: "Assalomu alaykum, ParroVibe! «ParroVibe Sprout Vitality» (1 000 g — 85 000 so‘m) undiriladigan don aralashmasiga buyurtma bermoqchiman.",
-      en: "Hello ParroVibe! I would like to order 'ParroVibe Sprout Vitality' sprouting blend (1,000 g — 85,000 UZS).",
+      ru: "Здравствуйте, ParroVibe! Хочу заказать смесь для проращивания «ParroVibe Sprout Vitality» (1 кг — 75 000 сум).",
+      uz: "Assalomu alaykum, ParroVibe! «ParroVibe Sprout Vitality» (1 kg — 75 000 so‘m) undiriladigan don aralashmasiga buyurtma bermoqchiman.",
+      en: "Hello ParroVibe! I would like to order 'ParroVibe Sprout Vitality' sprouting blend (1 kg — 75,000 UZS).",
     },
   },
 ];

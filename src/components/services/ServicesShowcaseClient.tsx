@@ -43,9 +43,9 @@ function DetailedServiceSpread({
   const isReversed = index % 2 === 1;
   const isBoarding = service.category === "boarding";
 
-  // По умолчанию выбрана средняя колонка («Крупные попугаи» — Жако / Какаду / Амазон)
+  // По умолчанию выбрана средняя колонка («Средние попугаи» — Жако / Амазоны и др.)
   const defaultTier =
-    service.sizeTiers.find((tier) => tier.id === "large") ??
+    service.sizeTiers.find((tier) => tier.id === "medium") ??
     service.sizeTiers[0];
   const [selectedTierId, setSelectedTierId] = useState<
     ServiceSizePriceTier["id"]

@@ -206,24 +206,49 @@ export function ServicesAndFeedSection() {
                     className="rounded-2xl"
                   />
 
-                  <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-subtle pb-4">
-                    <div>
-                      <p className="editorial-price text-2xl text-plumage-botanical">
-                        {formatPrice(
-                          activeService.price,
-                          activeService.currency,
-                          locale
-                        )}
-                      </p>
-                      <p className="font-mono text-xs text-ink-muted">
-                        {activeService.priceUnit[locale]}
-                      </p>
+                  <div className="space-y-3 border-b border-subtle pb-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-3">
+                      <div>
+                        <p className="editorial-price text-2xl text-plumage-botanical">
+                          {formatPrice(
+                            activeService.price,
+                            activeService.currency,
+                            locale
+                          )}
+                        </p>
+                        <p className="font-mono text-xs text-ink-muted">
+                          {activeService.priceUnit[locale]}
+                        </p>
+                      </div>
+
+                      <span className="glass-panel inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs text-ink-secondary">
+                        <Clock className="h-3.5 w-3.5 text-plumage-turquoise" />
+                        <span>{activeService.duration[locale]}</span>
+                      </span>
                     </div>
 
-                    <span className="glass-panel inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs text-ink-secondary">
-                      <Clock className="h-3.5 w-3.5 text-plumage-turquoise" />
-                      <span>{activeService.duration[locale]}</span>
-                    </span>
+                    <div className="grid grid-cols-3 gap-2">
+                      {activeService.sizeTiers.map((tier) => (
+                        <div
+                          key={tier.id}
+                          className="rounded-xl border border-subtle bg-jungle-canvas/70 p-2.5"
+                        >
+                          <p className="truncate font-display text-[11px] font-bold text-ink-primary">
+                            {tier.label[locale]}
+                          </p>
+                          <p className="truncate font-mono text-[10px] text-ink-muted">
+                            {tier.examples[locale]}
+                          </p>
+                          <p className="editorial-price mt-1 text-xs text-plumage-botanical">
+                            {formatPrice(
+                              tier.price,
+                              activeService.currency,
+                              locale
+                            )}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
                   <p className="text-sm leading-relaxed text-ink-secondary">
@@ -355,6 +380,26 @@ export function ServicesAndFeedSection() {
                           compactPlaceholder
                           className="rounded-2xl"
                         />
+
+                        <div className="grid grid-cols-3 gap-2">
+                          {service.sizeTiers.map((tier) => (
+                            <div
+                              key={tier.id}
+                              className="rounded-xl border border-subtle bg-jungle-canvas/70 p-2.5"
+                            >
+                              <p className="truncate font-display text-[11px] font-bold text-ink-primary">
+                                {tier.label[locale]}
+                              </p>
+                              <p className="editorial-price mt-1 text-xs text-plumage-botanical">
+                                {formatPrice(
+                                  tier.price,
+                                  service.currency,
+                                  locale
+                                )}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
 
                         <p className="text-sm leading-relaxed text-ink-secondary">
                           {service.description[locale]}

@@ -87,6 +87,7 @@ export async function generateMetadata({
     pathname: `/guide/${guide.slug}`,
     title: `${guide.name[activeLocale]} (${guide.latinName})`,
     description: guide.editorialIntro[activeLocale],
+    ogImage: guide.heroImage.src,
   });
 }
 

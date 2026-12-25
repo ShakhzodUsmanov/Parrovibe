@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { TelegramIcon } from "@/components/icons/SocialIcons";
 import { HOUSE_FEED_PRODUCTS } from "@/data/feed";
+import { IMAGE_BLUR_MANIFEST } from "@/data/image-manifest.generated";
 import { PARROT_LISTINGS } from "@/data/parrots";
 import { STUDIO_SERVICES } from "@/data/services";
 import {
@@ -17,14 +18,13 @@ import { Link } from "@/i18n/navigation";
 import { formatPrice } from "@/lib/utils";
 
 const HERO_CAIQUE_IMAGE = "/images/hero/caiques-hero.jpg";
+const HERO_BLUR_DATA_URL = IMAGE_BLUR_MANIFEST[HERO_CAIQUE_IMAGE];
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 /**
  * Главный первый экран ParroVibe:
- * - Гостей встречает живая пара попугаев Каик (черноголовый и белобрюхий/рыжеголовый каик) на ветке.
- * - Вся яркость сосредоточена в самой сцене с птицами, интерфейс вокруг тихий и выверенный (сетка 4px, без свечений и блобов).
- * - На широких экранах — полноэкранная сцена с текстом на спокойном темном поле слева; на мобильных — последовательный порядок чтения без перекрытия птиц текстом.
- * - У нижнего края — живая витринная полоса с реальными направлениями и открытыми ценами питомника.
+ * - Единый экземпляр `<Image preload placeholder="blur" />` обслуживает и мобильную карточку, и полноэкранную сцену на десктопе —
+ *   ноль двойных сетевых запросов и мгновенное превью `blurDataURL` в первом же HTML-пакете.
  */
 export function HeroSection() {
   const locale = useLocale() as AppLocale;
@@ -35,7 +35,14 @@ export function HeroSection() {
     getGeneralTelegramMessage(locale)
   );
 
-  const minParrotPrice = Math.min(...PARROT_LISTINGS.map((p) => p.price));
+  const toComparableUzs = (price: number, currency: "UZS" | "USD") =>
+    currency === "USD" ? price * 12800 : price;
+  const minParrotListing = PARROT_LISTINGS.reduce((minItem, item) =>
+    toComparableUzs(item.price, item.currency) <
+    toComparableUzs(minItem.price, minItem.currency)
+      ? item
+      : minItem
+  );
   const minServicePrice = Math.min(
     ...STUDIO_SERVICES.flatMap((s) => s.sizeTiers.map((tier) => tier.price))
   );
@@ -48,7 +55,7 @@ export function HeroSection() {
           initial: { opacity: 0, y: 8 },
           animate: { opacity: 1, y: 0 },
           transition: {
-            duration: 0.38,
+            duration: 0.32,
             delay: delaySeconds,
             ease: EASE_OUT,
           },
@@ -57,39 +64,10 @@ export function HeroSection() {
   return (
     <section className="relative isolate flex min-h-dvh flex-col justify-between overflow-hidden bg-[#06110D] pb-8 pt-24 sm:pb-10 sm:pt-28 lg:pb-12 lg:pt-28">
       {/* ====================================================================
-          ПОЛНОЭКРАННАЯ СЦЕНА НА DESKTOP / TABLET (md+): Пара Каиков справа
+          ОСНОВНОЙ ТЕКСТОВЫЙ БЛОК + ЕДИНЫЙ ОПТИМИЗИРОВАННЫЙ КАДР С КАИКАМИ
          ==================================================================== */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 bottom-10 z-0 hidden md:block lg:bottom-14">
-        <Image
-          src={HERO_CAIQUE_IMAGE}
-          alt={tHero("imageAlt")}
-          fill
-          preload
-          quality={90}
-          sizes="100vw"
-          className="object-cover object-[76%_42%] lg:object-[70%_44%]"
-        />
-
-        {/* Плавное сведение краев снимка в цвет фона страницы #06110D без затенения оперения каиков */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,#06110D_0%,rgba(6,17,13,0.88)_34%,rgba(6,17,13,0.2)_52%,transparent_66%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#06110D]/72 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#06110D] via-[#06110D]/68 to-transparent"
-        />
-      </div>
-
-      {/* ====================================================================
-          ОСНОВНОЙ ТЕКСТОВЫЙ БЛОК НА СПОКОЙНОМ ПОЛЕ СЛЕВА
-         ==================================================================== */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12">
-        <div className="max-w-[35rem] space-y-6 py-4 md:py-12">
+      <div className="mx-auto my-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12">
+        <div className="relative z-10 max-w-[35rem] space-y-6 py-4 md:py-12">
           <motion.p
             {...enterProps(0)}
             className="text-sm font-normal text-[#9EB0A6]"
@@ -98,22 +76,21 @@ export function HeroSection() {
           </motion.p>
 
           <motion.h1
-            {...enterProps(0.05)}
+            {...enterProps(0.04)}
             className="font-display text-[2.25rem] font-medium leading-[1.06] tracking-[-0.025em] text-[#F4F7F5] sm:text-[3rem] lg:text-[3.5rem]"
           >
             {tHero("headline")}
           </motion.h1>
 
           <motion.p
-            {...enterProps(0.1)}
+            {...enterProps(0.08)}
             className="max-w-[33rem] text-base font-normal leading-[1.6] text-[#9EB0A6] sm:text-[18px] sm:leading-[1.6]"
           >
             {tHero("subheadline")}
           </motion.p>
 
-          {/* Ровно 1 главное и 1 вторичное действие, высота 48px (`h-12`), без лишних бейджей под ними */}
           <motion.div
-            {...enterProps(0.15)}
+            {...enterProps(0.12)}
             className="flex flex-wrap items-center gap-3 pt-1"
           >
             <Link
@@ -136,36 +113,50 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* МОБИЛЬНАЯ ВЕРСИЯ ВИЗУАЛА (< md): идет сразу после кнопок, оба каика крупно в центре кадра без перекрытия текстом */}
-        <motion.div
-          {...enterProps(0.18)}
-          className="relative mt-4 aspect-[5/4] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0A1611] sm:aspect-[16/10] md:hidden"
-        >
+        {/* Единый `<Image>` без дублирования загрузки: карточка в потоке на <md, полноэкранный фон на md+ */}
+        <div className="relative mt-4 aspect-[5/4] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0A1611] sm:aspect-[16/10] md:pointer-events-none md:absolute md:inset-x-0 md:top-0 md:bottom-10 md:z-0 md:mt-0 md:aspect-auto md:rounded-none md:border-0 md:bg-transparent lg:bottom-14">
           <Image
             src={HERO_CAIQUE_IMAGE}
             alt={tHero("imageAlt")}
             fill
-            loading="eager"
-            quality={90}
-            sizes="(max-width: 767px) 100vw, 1px"
-            className="object-cover object-[96%_48%] sm:object-[88%_46%]"
+            preload
+            quality={82}
+            sizes="100vw"
+            placeholder={HERO_BLUR_DATA_URL ? "blur" : "empty"}
+            blurDataURL={HERO_BLUR_DATA_URL}
+            className="object-cover object-[96%_48%] sm:object-[88%_46%] md:object-[76%_42%] lg:object-[70%_44%]"
+          />
+
+          {/* Мобильная нижняя растушевка (< md) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#06110D]/85 to-transparent md:hidden"
+          />
+
+          {/* Десктопные градиенты плавного сведения краев снимка в #06110D (md+) */}
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute inset-0 bg-[linear-gradient(90deg,#06110D_0%,rgba(6,17,13,0.88)_34%,rgba(6,17,13,0.2)_52%,transparent_66%)]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#06110D]/85 to-transparent"
+            className="hidden md:block absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#06110D]/72 to-transparent"
           />
-        </motion.div>
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#06110D] via-[#06110D]/68 to-transparent"
+          />
+        </div>
       </div>
 
       {/* ====================================================================
           НИЖНЯЯ ВИТРИННАЯ ПАНЕЛЬ (РЕАЛЬНЫЕ ДАННЫЕ ПИТОМНИКА, ВЛОЖЕННЫЙ РАДИУС 16 -> 8)
          ==================================================================== */}
       <motion.div
-        {...enterProps(0.2)}
+        {...enterProps(0.16)}
         className="relative z-10 mx-auto mt-6 w-full max-w-7xl px-6 sm:px-8 lg:mt-8 lg:px-12"
       >
         <div className="grid grid-cols-1 gap-2 rounded-2xl border border-white/[0.08] bg-[#0A1611]/90 p-2 backdrop-blur-md sm:grid-cols-2 lg:grid-cols-4">
-          {/* 1. Прямая карточка приветствующих Каиков на фото → переход в Энциклопедию Каиков */}
           <Link
             href="/guide/caique"
             className="group flex flex-col justify-between rounded-lg bg-[#10211A] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors duration-150 hover:bg-[#152A21]"
@@ -187,7 +178,6 @@ export function HeroSection() {
             </div>
           </Link>
 
-          {/* 2. Попугаи в продаже */}
           <Link
             href="/parrots"
             className="group flex flex-col justify-between rounded-lg p-4 transition-colors duration-150 hover:bg-white/[0.04]"
@@ -204,13 +194,16 @@ export function HeroSection() {
               </p>
               <span className="font-mono text-xs text-[#9EB0A6] tabular-nums">
                 {tHero("fromPrice", {
-                  price: formatPrice(minParrotPrice, "UZS", locale),
+                  price: formatPrice(
+                    minParrotListing.price,
+                    minParrotListing.currency,
+                    locale
+                  ),
                 })}
               </span>
             </div>
           </Link>
 
-          {/* 3. Спа-груминг и передержка */}
           <Link
             href="/services"
             className="group flex flex-col justify-between rounded-lg p-4 transition-colors duration-150 hover:bg-white/[0.04]"
@@ -233,7 +226,6 @@ export function HeroSection() {
             </div>
           </Link>
 
-          {/* 4. Собственный корм ParroVibe */}
           <Link
             href="/services#house-feed"
             className="group flex flex-col justify-between rounded-lg p-4 transition-colors duration-150 hover:bg-white/[0.04]"

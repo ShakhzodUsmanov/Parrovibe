@@ -27,6 +27,7 @@ import {
   type ParrotListing,
 } from "@/data/parrots";
 import { SITE_CONFIG } from "@/data/site.config";
+import { hasSpeciesGuide } from "@/data/species-guide";
 import type { AppLocale, ParrotSpeciesId } from "@/data/types";
 import { Link } from "@/i18n/navigation";
 import { cn, formatPrice } from "@/lib/utils";
@@ -34,8 +35,9 @@ import { cn, formatPrice } from "@/lib/utils";
 type SpeciesFilterValue = "all" | ParrotSpeciesId;
 
 const BASE_SPECIES_FILTERS: readonly ParrotSpeciesId[] = [
-  "jaco",
   "ara",
+  "jaco",
+  "lori",
   "cockatoo",
   "caique",
 ] as const;
@@ -45,6 +47,7 @@ const SPECIES_ACCENT: Record<ParrotSpeciesId, MediaAccent> = {
   ara: "turquoise",
   cockatoo: "botanical",
   caique: "coral",
+  lori: "coral",
 };
 
 const SPECIES_TAG_STYLE: Record<ParrotSpeciesId, string> = {
@@ -53,6 +56,7 @@ const SPECIES_TAG_STYLE: Record<ParrotSpeciesId, string> = {
   cockatoo:
     "border-plumage-botanical/40 text-plumage-botanical bg-[#06110D]/85",
   caique: "border-[#FF6B35]/45 text-[#FF8A5B] bg-[#06110D]/85",
+  lori: "border-plumage-coral/45 text-plumage-coral bg-[#06110D]/85",
 };
 
 /**
@@ -182,13 +186,15 @@ function CatalogParrotCard({
               {parrot.subspeciesTitle[locale]}
             </p>
 
-            <Link
-              href={`/guide/${parrot.species}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-subtle bg-jungle-canvas/60 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-ink-secondary transition-colors hover:border-plumage-botanical/40 hover:text-plumage-botanical"
-            >
-              <BookOpen className="h-3 w-3" />
-              <span>{tCatalog("speciesGuideHint")}</span>
-            </Link>
+            {hasSpeciesGuide(parrot.species) ? (
+              <Link
+                href={`/guide/${parrot.species}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-subtle bg-jungle-canvas/60 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-ink-secondary transition-colors hover:border-plumage-botanical/40 hover:text-plumage-botanical"
+              >
+                <BookOpen className="h-3 w-3" />
+                <span>{tCatalog("speciesGuideHint")}</span>
+              </Link>
+            ) : null}
           </div>
 
           {/* Имя/заголовок птицы */}
@@ -302,12 +308,13 @@ export function ParrotsCatalogClient() {
       ara: PARROT_LISTINGS.filter((p) => p.species === "ara").length,
       cockatoo: PARROT_LISTINGS.filter((p) => p.species === "cockatoo").length,
       caique: PARROT_LISTINGS.filter((p) => p.species === "caique").length,
+      lori: PARROT_LISTINGS.filter((p) => p.species === "lori").length,
     };
   }, []);
 
   const filterOptions = useMemo<SpeciesFilterValue[]>(() => {
     const activeSpecies = BASE_SPECIES_FILTERS.filter(
-      (sp) => sp !== "caique" || countsBySpecies.caique > 0
+      (sp) => countsBySpecies[sp] > 0
     );
     return ["all", ...activeSpecies];
   }, [countsBySpecies]);

@@ -64,6 +64,7 @@ export async function generateMetadata({
     pathname: `/guide/jaco/${item.slug}`,
     title: `${item.name[activeLocale]} (${item.latinOrLineage})`,
     description: item.heroQuote[activeLocale],
+    ogImage: item.heroImage.src,
   });
 }
 

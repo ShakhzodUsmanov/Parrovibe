@@ -67,6 +67,7 @@ export async function generateMetadata({
     pathname: `/guide/ara/${item.slug}`,
     title: `${item.name[activeLocale]} (${item.latinOrFormula})`,
     description: item.heroQuote[activeLocale],
+    ogImage: item.heroImage.src,
   });
 }
 

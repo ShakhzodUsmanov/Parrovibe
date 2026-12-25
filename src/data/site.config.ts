@@ -100,14 +100,14 @@ export const SITE_CONFIG: SiteConfig = {
       en: "Tashkent, Uzbekistan",
     },
     addressLine: {
-      ru: "г. Ташкент, ул. [Указать адрес]",
-      uz: "Toshkent sh., [Manzilni kiriting] ko‘chasi",
-      en: "Tashkent, [Insert Street Address]",
+      ru: "Ташкентская обл., Зангиатинский район, н.п. Харакат, ул. Дархон, 19А",
+      uz: "Toshkent viloyati, Zangiota tumani, Harakat aholi punkti, Darxon ko‘chasi, 19A",
+      en: "Tashkent Region, Zangiata District, Harakat, Darkhon Street, 19A",
     },
     landmark: {
-      ru: "Ориентир: [Указать ориентир — визит по предварительной записи]",
-      uz: "Mo‘ljal: [Mo‘ljalni kiriting — tashrif oldindan yozilish orqali]",
-      en: "Landmark: [Insert Landmark — private visits by appointment]",
+      ru: "Ориентир: махалля Дархон (Зангиата) — визит по предварительной записи",
+      uz: "Mo‘ljal: Darxon mahallasi (Zangiota) — tashrif oldindan yozilish orqali",
+      en: "Landmark: Darkhon area (Zangiata) — private visits by appointment",
     },
     workingHours: {
       ru: "Ежедневно: 10:00 — 20:00",
@@ -120,14 +120,16 @@ export const SITE_CONFIG: SiteConfig = {
       en: "Private bird introductions and grooming sessions are scheduled by appointment to maintain a calm, stress-free sanctuary environment.",
     },
     coordinates: {
-      lat: 41.311081,
-      lng: 69.240562,
-      zoom: 13,
+      lat: 41.304974,
+      lng: 69.120798,
+      zoom: 17,
     },
-    mapEmbedUrl: "",
-    yandexMapsUrl: "https://yandex.uz/maps/?pt=69.240562,41.311081&z=14&l=map",
+    mapEmbedUrl:
+      "https://yandex.uz/map-widget/v1/org/parrovibe/213588708698/?ll=69.120798%2C41.304974&z=17",
+    yandexMapsUrl:
+      "https://yandex.uz/maps/org/parrovibe/213588708698/?ll=69.120798%2C41.304974&z=17",
     googleMapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=41.311081,69.240562",
+      "https://www.google.com/maps/search/?api=1&query=41.304974,69.120798",
   },
   navigation: [
     { key: "home", href: "/" },

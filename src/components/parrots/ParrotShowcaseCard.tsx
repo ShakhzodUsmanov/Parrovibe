@@ -21,6 +21,7 @@ const SPECIES_ACCENT_MAP: Record<ParrotSpeciesId, MediaAccent> = {
   ara: "turquoise",
   cockatoo: "botanical",
   caique: "coral",
+  lori: "coral",
 };
 
 const SPECIES_BADGE_STYLES: Record<ParrotSpeciesId, string> = {
@@ -29,6 +30,7 @@ const SPECIES_BADGE_STYLES: Record<ParrotSpeciesId, string> = {
   cockatoo:
     "border-plumage-botanical/40 text-plumage-botanical bg-[#06110D]/80",
   caique: "border-[#FF6B35]/45 text-[#FF8A5B] bg-[#06110D]/80",
+  lori: "border-plumage-coral/45 text-plumage-coral bg-[#06110D]/80",
 };
 
 /**

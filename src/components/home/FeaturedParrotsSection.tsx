@@ -50,11 +50,17 @@ export function FeaturedParrotsSection() {
         </div>
 
         {/* Асимметричная ступенчатая сетка карточек на широких экранах */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <div
+          className={
+            featuredParrots.length === 3
+              ? "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+              : "grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4"
+          }
+        >
           {featuredParrots.map((parrot, idx) => (
             <div
               key={parrot.id}
-              className={idx % 2 === 1 ? "xl:mt-8" : undefined}
+              className={idx % 2 === 1 ? "lg:mt-7 xl:mt-8" : undefined}
             >
               <ParrotShowcaseCard parrot={parrot} index={idx} />
             </div>

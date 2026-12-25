@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import {
   getMessages,
@@ -21,6 +21,11 @@ interface LocaleLayoutProps {
   children: ReactNode;
   params: Promise<{ locale: string }>;
 }
+
+export const viewport: Viewport = {
+  themeColor: "#06110D",
+  colorScheme: "dark",
+};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -69,6 +74,20 @@ export async function generateMetadata({
           : activeLocale === "uz"
             ? "uz_UZ"
             : "en_US",
+      images: [
+        {
+          url: "/images/brand/og-cover.jpg",
+          width: 1200,
+          height: 630,
+          alt: t("title"),
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("description"),
+      images: ["/images/brand/og-cover.jpg"],
     },
   };
 }
