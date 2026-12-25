@@ -9,6 +9,8 @@ import {
 } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { ConversionTracker } from "@/components/analytics/ConversionTracker";
+import { YandexMetrika } from "@/components/analytics/YandexMetrika";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
@@ -91,6 +93,10 @@ export async function generateMetadata({
       description: t("description"),
       images: ["/images/brand/og-cover.jpg"],
     },
+    verification: {
+      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+      yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || undefined,
+    },
   };
 }
 
@@ -123,6 +129,8 @@ export default async function LocaleLayout({
             </div>
           </SmoothScrollProvider>
         </NextIntlClientProvider>
+        <ConversionTracker />
+        <YandexMetrika />
         <Analytics />
         <SpeedInsights />
       </body>
