@@ -94,8 +94,11 @@ export async function generateMetadata({
       images: ["/images/brand/og-cover.jpg"],
     },
     verification: {
-      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
-      yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || undefined,
+      google:
+        process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+        "EIumIYdTrJe_ubU3AOuaUK9vv_i8T-VS5kvQwgREGdg",
+      yandex:
+        process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || "0949d666781ed8b5",
     },
   };
 }
